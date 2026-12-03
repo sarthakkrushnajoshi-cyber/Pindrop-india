@@ -323,3 +323,167 @@ fillDist(); renderBars(); loadDB();
   </script>
 </body>
 </html> 
+<script>
+(function() {
+  let savedIds = JSON.parse(localStorage.getItem('pindrop_saved') || '[]');
+  let likesMap = JSON.parse(localStorage.getItem('pindrop_likes') || '{}');
+  let myLikes = JSON.parse(localStorage.getItem('pindrop_mylikes') || '[]');
+  let userCoords = null, reelMusicOn = true, audioCtx = null, musicTimer = null;
+
+  function toggleReelMusic(play) {
+    if (!play || !reelMusicOn) { clearInterval(musicTimer); return; }
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      clearInterval(musicTimer);
+      const notes = [261.63, 329.63, 392.00, 493.88, 523.25];
+      let step = 0;
+      const playNote = () => {
+        if (!reelMusicOn) return;
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = 'sine'; osc.frequency.value = notes[step % notes.length];
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.03, audioCtx.currentTime + 0.4);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.2);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 2.3); step++;
+      };
+      playNote(); musicTimer = setInterval(playNote, 2000);
+    } catch (e) {}
+  }
+
+  const navRight = document.querySelector('nav > div:last-child');
+  if (navRight && !document.getElementById('openSettingsBtn')) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'flex items-center gap-2';
+    navRight.parentNode.insertBefore(wrapper, navRight);
+    wrapper.appendChild(navRight);
+    const gearBtn = document.createElement('button');
+    gearBtn.id = 'openSettingsBtn'; gearBtn.type = 'button';
+    gearBtn.className = 'bg-[#1b1915] border border-[#d4af37]/40 text-[#d4af37] w-8 h-8 rounded-full flex items-center justify-center text-sm shadow';
+    gearBtn.innerText = '⚙️';
+    gearBtn.onclick = () => {
+      document.getElementById('stTotalPlaces').innerText = (typeof places !== 'undefined') ? places.length : 0;
+      document.getElementById('stSavedCount').innerText = savedIds.length;
+      drawer.classList.remove('hidden');
+    };
+    wrapper.appendChild(gearBtn);
+  }
+
+  const drawer = document.createElement('div');
+  drawer.id = 'sideSettingsDrawer';
+  drawer.className = 'fixed inset-0 z-50 hidden bg-black/75 flex justify-end';
+  drawer.innerHTML = `<div class="w-72 max-w-[85vw] bg-[#14120f] border-l border-[#d4af37]/35 h-full p-5 flex flex-col justify-between overflow-y-auto"><div class="space-y-4"><div class="flex items-center justify-between border-b border-[#d4af37]/20 pb-3"><div><h3 class="font-royal text-xl text-[#d4af37]">⚙️ सेटिंग्ज & टूल्स</h3><p class="text-[10px] text-[#b8b0a2]">PinDrop Pro</p></div><button type="button" id="closeSettingsBtn" class="bg-[#26231e] text-[#f5f0e6] px-2.5 py-1 rounded-lg text-xs font-bold">✕</button></div><div class="grid grid-cols-2 gap-2 text-center"><div class="bg-[#0e0d0b] border border-[#d4af37]/20 rounded-xl p-2.5"><p class="text-base font-extrabold text-[#d4af37]" id="stTotalPlaces">0</p><p class="text-[10px] text-[#b8b0a2]">एकूण ठिकाणे</p></div><div class="bg-[#0e0d0b] border border-[#d4af37]/20 rounded-xl p-2.5"><p class="text-base font-extrabold text-[#d4af37]" id="stSavedCount">0</p><p class="text-[10px] text-[#b8b0a2]">❤️ Saved</p></div></div><div class="space-y-2"><button type="button" id="drNearMeBtn" class="w-full text-left bg-[#1b1915] border border-[#d4af37]/25 px-3.5 py-2.5 rounded-xl text-xs font-semibold flex justify-between"><span>📍 माझ्या जवळील ठिकाणे</span><span>→</span></button><button type="button" id="drShowSavedBtn" class="w-full text-left bg-[#1b1915] border border-[#d4af37]/25 px-3.5 py-2.5 rounded-xl text-xs font-semibold flex justify-between"><span>❤️ सेव्ह केलेली यादी</span><span>→</span></button><button type="button" id="drSurpriseBtn" class="w-full text-left bg-[#1b1915] border border-[#d4af37]/25 px-3.5 py-2.5 rounded-xl text-xs font-semibold flex justify-between"><span>🎲 रँडम ठिकाण उघडा</span><span>→</span></button></div><div class="space-y-2 border-t border-[#d4af37]/20 pt-3"><label class="flex items-center justify-between bg-[#0e0d0b] border border-[#d4af37]/20 px-3.5 py-2.5 rounded-xl text-xs"><span>🎵 रील म्युझिक</span><input type="checkbox" id="toggleMusicChk" checked class="accent-[#d4af37] w-4 h-4" /></label><button type="button" id="drResetDataBtn" class="w-full text-left bg-[#0e0d0b] border border-red-500/30 text-red-400 px-3.5 py-2 rounded-xl text-[11px] font-semibold">🔄 फिल्टर रीसेट करा</button></div></div><div class="border-t border-[#d4af37]/20 pt-3 mt-4 text-center"><p class="text-[10px] text-[#b8b0a2]">By <strong class="text-[#d4af37]">Sarthak Joshi</strong> • SXIII STUDIOS</p></div></div>`;
+  document.body.appendChild(drawer);
+
+  drawer.onclick = e => { if (e.target === drawer) drawer.classList.add('hidden'); };
+  document.getElementById('closeSettingsBtn').onclick = () => drawer.classList.add('hidden');
+  document.getElementById('toggleMusicChk').onchange = e => { reelMusicOn = e.target.checked; };
+  let showOnlySaved = false;
+  document.getElementById('drShowSavedBtn').onclick = () => { drawer.classList.add('hidden'); showOnlySaved = !showOnlySaved; renderPlaces(); };
+  document.getElementById('drSurpriseBtn').onclick = () => { drawer.classList.add('hidden'); if (typeof places !== 'undefined' && places.length) openDetail(places[Math.floor(Math.random() * places.length)].id); };
+  document.getElementById('drResetDataBtn').onclick = () => { showOnlySaved = false; userCoords = null; if (typeof resetAll === 'function') resetAll(); drawer.classList.add('hidden'); };
+  document.getElementById('drNearMeBtn').onclick = () => {
+    drawer.classList.add('hidden');
+    if (!navigator.geolocation) return alert('GPS उपलब्ध नाही.');
+    navigator.geolocation.getCurrentPosition(pos => {
+      userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      if (typeof places !== 'undefined') { places.sort((a, b) => distKm(userCoords.lat, userCoords.lng, a.lat, a.lng) - distKm(userCoords.lat, userCoords.lng, b.lat, b.lng)); renderPlaces(); }
+    }, () => alert('लोकेशन परवानगी द्या.'));
+  };
+    function distKm(lat1, lon1, lat2, lon2) {
+    const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+    return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+  }
+
+  const baseRender = window.renderPlaces;
+  if (typeof baseRender === 'function') {
+    window.renderPlaces = function() {
+      baseRender();
+      const grid = document.getElementById('placesGrid');
+      if (!grid || typeof places === 'undefined') return;
+      if (showOnlySaved) {
+        const favs = places.filter(p => savedIds.includes(String(p.id)));
+        grid.innerHTML = favs.length ? favs.map(p => `<div class="bg-[#171512] border border-[#d4af37]/40 rounded-2xl overflow-hidden flex flex-col justify-between"><div onclick="openDetail('${p.id}')" class="cursor-pointer"><img src="${p.img}" class="w-full h-48 object-cover" /><div class="p-4"><p class="text-[11px] text-[#d4af37] mb-1">❤️ Saved • ${p.taluka}, ${p.district}</p><h3 class="font-royal text-xl mb-1">${p.name[lang] || p.name.en}</h3></div></div><div class="px-4 pb-4 flex gap-2"><button type="button" onclick="openDetail('${p.id}')" class="flex-1 bg-[#26231e] text-xs font-semibold py-2 rounded-xl">माहिती पहा</button><a href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}" target="_blank" class="bg-[#d4af37] text-black text-xs font-bold px-3 py-2 rounded-xl">🧭 Maps</a></div></div>`).join('') : '<p class="col-span-full text-center text-xs text-[#b8b0a2] py-8">अजून कोणतेही ठिकाण ❤️ Save केलेले नाही.</p>';
+      } else if (userCoords) {
+        grid.querySelectorAll('h3').forEach((h3, i) => {
+          const p = places[i];
+          if (p && !h3.dataset.kmAdded) { h3.dataset.kmAdded = '1'; h3.insertAdjacentHTML('beforebegin', `<span class="inline-block bg-[#d4af37]/20 text-[#d4af37] text-[10px] font-bold px-2 py-0.5 rounded mb-1">📍 ${distKm(userCoords.lat, userCoords.lng, p.lat, p.lng)} km दूर</span>`); }
+        });
+      }
+    };
+  }
+
+  const reelModal = document.getElementById('reelModal');
+  let reelTimer = null, isPlaying = true, touchStartX = 0, lastTap = 0;
+  if (reelModal) {
+    reelModal.innerHTML = `<div class="space-y-2 z-20"><div id="reelSegments" class="flex gap-1 w-full"></div><div class="flex justify-between items-center"><div class="flex items-center gap-2"><span class="bg-[#d4af37] text-black text-[10px] font-extrabold px-2 py-0.5 rounded-full">REELS</span><span class="text-xs font-bold text-[#f5f0e6]" id="reelCounter"></span></div><div class="flex gap-1.5"><button type="button" id="reelMuteBtn" class="bg-black/50 border border-white/20 text-white text-xs px-2.5 py-1 rounded-full">🔊</button><button type="button" id="reelPauseBtn" class="bg-black/50 border border-white/20 text-white text-xs px-2.5 py-1 rounded-full">⏸️</button><button type="button" onclick="closeModal('reelModal')" class="bg-black/60 border border-white/20 text-white text-xs px-3 py-1 rounded-full font-bold">✕</button></div></div></div><div id="reelStage" class="relative flex-1 my-2.5 rounded-2xl overflow-hidden border border-[#d4af37]/40 flex items-end select-none"><img id="reelImg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[5000ms] ease-out scale-100" /><div id="bigHeartPop" class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-0 transition-opacity duration-300 text-7xl">❤️</div><div class="absolute right-3 bottom-28 z-20 flex flex-col gap-3 items-center"><button type="button" id="rLikeBtn" class="flex flex-col items-center bg-black/55 border border-white/20 w-11 py-2 rounded-2xl text-white"><span id="rLikeIcon" class="text-lg">🤍</span><span id="rLikeCnt" class="text-[10px] font-bold">12</span></button><button type="button" id="rSaveBtn" class="flex flex-col items-center bg-black/55 border border-white/20 w-11 py-2 rounded-2xl text-white"><span id="rSaveIcon" class="text-lg">🔖</span><span class="text-[9px]">Save</span></button><button type="button" id="rVoiceBtn" class="flex flex-col items-center bg-black/55 border border-white/20 w-11 py-2 rounded-2xl text-white"><span class="text-lg">🗣️</span><span class="text-[9px]">ऐका</span></button><a id="rWaBtn" href="#" target="_blank" class="flex flex-col items-center bg-black/55 border border-white/20 w-11 py-2 rounded-2xl text-white"><span class="text-lg">📲</span><span class="text-[9px]">Share</span></a></div><div class="relative z-10 w-full bg-gradient-to-t from-black via-black/85 to-transparent p-4 pr-16 space-y-1.5"><span class="inline-block bg-[#d4af37]/20 border border-[#d4af37]/40 text-[#d4af37] text-[10px] font-bold px-2.5 py-0.5 rounded-full" id="reelLoc"></span><h3 id="reelTitle" class="font-royal text-2xl text-white leading-tight"></h3><p id="reelDesc" class="text-xs text-[#e6dfd3] line-clamp-2"></p><p id="reelTipBadge" class="text-[11px] text-[#d4af37] italic line-clamp-1"></p><div class="flex gap-2 pt-2"><button type="button" id="reelOpenDetailBtn" class="flex-1 bg-[#26231e] border border-[#d4af37]/40 text-[#f5f0e6] text-xs font-bold py-2 rounded-xl">📖 पूर्ण माहिती</button><a id="reelMapBtn" href="#" target="_blank" class="bg-[#d4af37] text-black text-xs font-extrabold px-4 py-2 rounded-xl">🧭 नकाशा</a></div></div></div><div class="flex gap-2 z-20"><button type="button" id="reelPrevBtn" class="w-1/3 bg-[#1b1915] border border-[#d4af37]/30 text-[#d4af37] font-bold py-2.5 rounded-xl text-xs">◀ मागे</button><button type="button" id="reelNextBtn" class="w-2/3 bg-[#d4af37] text-black font-bold py-2.5 rounded-xl text-xs">पुढचे रील ▶</button></div>`;
+
+    function drawReelSlide() {
+      if (typeof places === 'undefined' || !places.length) return;
+      reelIdx = (reelIdx + places.length) % places.length;
+      const p = places[reelIdx], sId = String(p.id), title = p.name[lang] || p.name.en, desc = p.desc[lang] || p.desc.en;
+      document.getElementById('reelSegments').innerHTML = places.slice(0, 12).map((_, idx) => `<div class="h-1 flex-1 rounded-full ${idx <= reelIdx ? 'bg-[#d4af37]' : 'bg-white/25'}"></div>`).join('');
+      const img = document.getElementById('reelImg'); img.style.transition = 'none'; img.style.transform = 'scale(1)'; img.src = p.img;
+      requestAnimationFrame(() => requestAnimationFrame(() => { img.style.transition = 'transform 5000ms ease-out'; img.style.transform = 'scale(1.13)'; }));
+      document.getElementById('reelCounter').innerText = `${reelIdx + 1} / ${places.length}`;
+      document.getElementById('reelLoc').innerText = `📍 ${p.taluka}, ${p.district}`;
+      document.getElementById('reelTitle').innerText = title;
+      document.getElementById('reelDesc').innerText = desc;
+      document.getElementById('reelTipBadge').innerText = p.tip ? `📸 ${p.tip}` : '📸 Golden Hour मध्ये सर्वोत्तम फोटो मिळतो.';
+      document.getElementById('reelMapBtn').href = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
+      document.getElementById('rWaBtn').href = `https://api.whatsapp.com/send?text=${encodeURIComponent('🎬 PinDrop Reel: ' + title + ' - https://sarthakkrushnajoshi-cyber.github.io/Pindrop-india/')}`;
+      const liked = myLikes.includes(sId), baseCnt = likesMap[sId] || (14 + (reelIdx * 7) % 30);
+      document.getElementById('rLikeIcon').innerText = liked ? '❤️' : '🤍';
+      document.getElementById('rLikeCnt').innerText = baseCnt;
+      document.getElementById('rSaveIcon').innerText = savedIds.includes(sId) ? '💛' : '🔖';
+      document.getElementById('rLikeBtn').onclick = () => { if (myLikes.includes(sId)) { myLikes = myLikes.filter(x => x !== sId); likesMap[sId] = Math.max(1, baseCnt - 1); } else { myLikes.push(sId); likesMap[sId] = baseCnt + 1; } localStorage.setItem('pindrop_mylikes', JSON.stringify(myLikes)); localStorage.setItem('pindrop_likes', JSON.stringify(likesMap)); drawReelSlide(); };
+      document.getElementById('rSaveBtn').onclick = () => { savedIds = savedIds.includes(sId) ? savedIds.filter(x => x !== sId) : [...savedIds, sId]; localStorage.setItem('pindrop_saved', JSON.stringify(savedIds)); drawReelSlide(); };
+      document.getElementById('rVoiceBtn').onclick = () => { if (!('speechSynthesis' in window)) return; window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(`${title}. ${desc}`); u.lang = lang === 'mr' ? 'mr-IN' : (lang === 'hi' ? 'hi-IN' : 'en-IN'); window.speechSynthesis.speak(u); };
+      document.getElementById('reelOpenDetailBtn').onclick = () => { closeModal('reelModal'); openDetail(sId); };
+    }
+    function runAutoReel() { clearInterval(reelTimer); if (!isPlaying) return; reelTimer = setInterval(() => { reelIdx++; drawReelSlide(); }, 4800); }
+    window.openReel = function() { reelIdx = 0; isPlaying = true; document.getElementById('reelPauseBtn').innerText = '⏸️'; document.getElementById('reelMuteBtn').innerText = reelMusicOn ? '🔊' : '🔇'; openModal('reelModal'); drawReelSlide(); runAutoReel(); toggleReelMusic(true); };
+    const prevClose = window.closeModal;
+    window.closeModal = function(id) { if (id === 'reelModal') { clearInterval(reelTimer); toggleReelMusic(false); if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } prevClose(id); };
+    document.getElementById('reelNextBtn').onclick = () => { reelIdx++; drawReelSlide(); runAutoReel(); };
+    document.getElementById('reelPrevBtn').onclick = () => { reelIdx--; drawReelSlide(); runAutoReel(); };
+    document.getElementById('reelPauseBtn').onclick = function() { isPlaying = !isPlaying; this.innerText = isPlaying ? '⏸️' : '▶️'; isPlaying ? runAutoReel() : clearInterval(reelTimer); };
+    document.getElementById('reelMuteBtn').onclick = function() { reelMusicOn = !reelMusicOn; this.innerText = reelMusicOn ? '🔊' : '🔇'; toggleReelMusic(reelMusicOn); };
+    const stage = document.getElementById('reelStage');
+    stage.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    stage.addEventListener('touchend', e => { const diff = e.changedTouches[0].screenX - touchStartX; if (Math.abs(diff) > 45) { reelIdx += diff < 0 ? 1 : -1; drawReelSlide(); runAutoReel(); return; } const now = Date.now(); if (now - lastTap < 300) { const pop = document.getElementById('bigHeartPop'); pop.style.opacity = '1'; setTimeout(() => { pop.style.opacity = '0'; }, 650); const sId = String(places[reelIdx].id); if (!myLikes.includes(sId)) document.getElementById('rLikeBtn').click(); } lastTap = now; });
+  }
+})();
+</script>
+<script>
+(function() {
+  // 1. Load Unique Royal & Luxury Fonts (Yatra One for Marathi/Hindi, Cinzel Decorative for PinDrop Logo, Tiro Devanagari & Outfit for body)
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = 'https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Outfit:wght@400;600;700&family=Tiro+Devanagari+Marathi:ital@0;1&family=Yatra+One&display=swap';
+  document.head.appendChild(link);
+
+  // 2. Apply Custom Luxury Typography & Gold Metallic Shine
+  const style = document.createElement('style');
+  style.innerHTML = `
+    body {
+      font-family: 'Outfit', 'Tiro Devanagari Marathi', sans-serif !important;
+      letter-spacing: 0.015em;
+    }
+    .font-royal, h2, h3 {
+      font-family: 'Yatra One', 'Cinzel Decorative', serif !important;
+      letter-spacing: 0.03em;
+    }
+    nav h1 {
+      font-family: 'Cinzel Decorative', serif !important;
+      letter-spacing: 0.08em;
+      background: linear-gradient(to right, #f3d06b, #d4af37, #fff1b8, #d4af37);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  `;
+  document.head.appendChild(style);
+})();
+</script>
