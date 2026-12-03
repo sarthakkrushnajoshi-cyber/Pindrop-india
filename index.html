@@ -3,20 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PinDrop | Created by Sarthak Joshi (SXIII STUDIOS)</title>
-  <meta name="description" content="PinDrop India by Sarthak Joshi (SXIII STUDIOS) - Discover famous & hidden tourist places across Maharashtra and India with photos, GPS, and Google Maps." />
-  <meta name="keywords" content="PinDrop, PinDrop India, Sarthak Joshi, SXIII STUDIOS, Maharashtra tourism, hidden places in India, tourist spots" />
+  <title>PinDrop (पिनड्रॉप) | PinDrop India - Discover Hidden Tourist Places by Sarthak Joshi</title>
+  <meta name="description" content="PinDrop (पिनड्रॉप) India - महाराष्ट्र आणि भारतातील प्रसिद्ध व लपलेली पर्यटन स्थळे शोधा. Created by Sarthak Joshi (SXIII STUDIOS)." />
+  <meta name="keywords" content="PinDrop, पिनड्रॉप, पिनड्रॉप इंडिया, PinDrop India, Sarthak Joshi, SXIII STUDIOS, Maharashtra hidden places, tourist places near me" />
   <meta name="author" content="Sarthak Joshi" />
+  <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0e0d0b" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  
-  <!-- Social Media & WhatsApp Link Preview -->
-  <meta property="og:title" content="PinDrop | भारताची प्रसिद्ध आणि लपलेली रत्ने शोधा" />
+  <link rel="canonical" href="https://sarthakkrushnajoshi-cyber.github.io/Pindrop-india/" />
+
+  <meta property="og:title" content="PinDrop (पिनड्रॉप) | भारताची प्रसिद्ध आणि लपलेली रत्ने शोधा" />
   <meta property="og:description" content="फक्त राज्य, जिल्हा आणि तालुका निवडून तुमच्या जवळील खास पर्यटन स्थळे आणि लपलेली ठिकाणे पहा. Created by Sarthak Joshi." />
   <meta property="og:url" content="https://sarthakkrushnajoshi-cyber.github.io/Pindrop-india/" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1623059508779-2542c6e83753?auto=format&fit=crop&w=1200&q=80" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "PinDrop",
+    "alternateName": ["पिनड्रॉप", "PinDrop India", "पिनड्रॉप इंडिया"],
+    "url": "https://sarthakkrushnajoshi-cyber.github.io/Pindrop-india/",
+    "author": { "@type": "Person", "name": "Sarthak Joshi" },
+    "publisher": { "@type": "Organization", "name": "SXIII STUDIOS" }
+  }
+  </script>
 
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Rozha+One&family=Syne:wght@800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -31,6 +43,7 @@
 </head>
 <body class="bg-[#0e0d0b] text-[#f5f0e6] min-h-screen flex flex-col justify-between">
   <div>
+    <!-- Top Navbar -->
     <nav class="sticky top-0 z-40 bg-[#0e0d0b]/95 backdrop-blur border-b border-[#d4af37]/25 px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-2">
         <span class="text-2xl">📍</span>
@@ -40,26 +53,58 @@
         </div>
       </div>
       <div class="flex bg-[#1b1915] rounded-full p-1 border border-[#d4af37]/30 text-xs font-semibold">
-        <button type="button" onclick="setLang('mr')" id="btn-mr" class="px-2.5 py-1 rounded-full bg-[#d4af37] text-black">मराठी</button>
+        <button type="button" onclick="setLang('mr')" id="btn-mr" class="px-2.5 py-1 rounded-full bg-[#d4af37] text-black font-bold">मराठी</button>
         <button type="button" onclick="setLang('hi')" id="btn-hi" class="px-2.5 py-1 rounded-full text-[#f5f0e6]">हिंदी</button>
         <button type="button" onclick="setLang('en')" id="btn-en" class="px-2.5 py-1 rounded-full text-[#f5f0e6]">EN</button>
       </div>
     </nav>
 
+    <!-- Explorer Rank Bar -->
+    <div class="bg-[#171512] border-b border-[#d4af37]/20 px-4 py-1.5 flex items-center justify-between text-[11px]">
+      <span class="text-[#b8b0a2]">Rank: <strong id="userRankTitle" class="text-[#d4af37]">🧭 Rookie Explorer</strong></span>
+      <span class="text-[#b8b0a2]" id="userPointsText">0 XP</span>
+    </div>
+
+    <!-- Offline Banner -->
+    <div id="netStatusBanner" class="hidden bg-red-900/95 text-white text-center text-[11px] font-semibold py-1">📡 इंटरनेट बंद आहे (Offline Mode)</div>
+
+    <!-- Hero Section -->
     <header class="px-4 pt-5 pb-4 text-center max-w-2xl mx-auto">
       <h2 class="font-royal text-3xl sm:text-4xl leading-snug mb-2" id="t-heroTitle">भारताची प्रसिद्ध आणि लपलेली रत्ने शोधा</h2>
       <p class="text-xs text-[#b8b0a2] mb-4" id="t-heroSub">फक्त राज्य दाबा → जिल्हा दाबा → तालुका निवडा!</p>
-      <div class="flex justify-center gap-2.5 flex-wrap">
-        <button type="button" onclick="openAddModalSmart()" class="bg-[#d4af37] active:scale-95 transition text-black font-bold px-5 py-2.5 rounded-full text-xs shadow-lg">
+      <div class="flex justify-center gap-2 flex-wrap">
+        <button type="button" onclick="openAddModalSmart()" class="bg-[#d4af37] active:scale-95 transition text-black font-bold px-4 py-2.5 rounded-full text-xs shadow-lg">
           📸 <span id="t-addBtn">फोटो & ठिकाण जोडा</span>
         </button>
+        <button type="button" onclick="openReelMode()" class="bg-[#26231e] border border-[#d4af37]/40 active:scale-95 transition text-[#f5f0e6] font-semibold px-4 py-2.5 rounded-full text-xs">
+          🎬 रील मोड
+        </button>
         <button type="button" onclick="shareWebsite()" class="bg-[#1b1915] border border-[#d4af37]/40 active:scale-95 transition text-[#d4af37] font-semibold px-4 py-2.5 rounded-full text-xs">
-          🔗 <span id="t-shareSiteBtn">साईट शेअर करा</span>
+          🔗 <span id="t-shareSiteBtn">शेअर करा</span>
         </button>
       </div>
     </header>
 
-    <section class="px-4 max-w-4xl mx-auto mb-6">
+    <!-- Stats Bar -->
+    <div class="px-4 max-w-2xl mx-auto mb-5">
+      <div class="bg-[#171512]/90 border border-[#d4af37]/25 rounded-2xl py-2.5 px-4 grid grid-cols-3 text-center divide-x divide-[#d4af37]/20">
+        <div>
+          <p class="font-display text-sm font-extrabold text-[#d4af37]" id="statStatesCount">14</p>
+          <p class="text-[10px] text-[#b8b0a2]">राज्ये (States)</p>
+        </div>
+        <div>
+          <p class="font-display text-sm font-extrabold text-[#d4af37]">36+</p>
+          <p class="text-[10px] text-[#b8b0a2]">जिल्हे (Districts)</p>
+        </div>
+        <div>
+          <p class="font-display text-sm font-extrabold text-[#d4af37]" id="statPlacesTotal">9</p>
+          <p class="text-[10px] text-[#b8b0a2]">रत्ने (Places)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Section -->
+    <section class="px-4 max-w-4xl mx-auto mb-4">
       <div class="bg-[#171512] border border-[#d4af37]/30 rounded-2xl p-3 space-y-3">
         <div>
           <p class="text-[11px] text-[#d4af37] font-semibold mb-1.5" id="lbl-st">१. राज्य निवडा (State):</p>
@@ -73,17 +118,52 @@
           <p class="text-[11px] text-[#d4af37] font-semibold mb-1.5" id="lbl-tl">३. तालुका निवडा (Taluka):</p>
           <div id="talukaBar" class="flex gap-2 overflow-x-auto pb-1"></div>
         </div>
-        <div class="flex gap-2 pt-1">
-          <input type="text" id="searchInput" oninput="renderPlaces()" placeholder="किंवा थेट नाव शोधा (उदा. रायगड, तिरुपती)..." class="flex-1 bg-[#0e0d0b] border border-[#d4af37]/25 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#d4af37]" />
-          <button type="button" id="nearMeBtn" onclick="sortByNearMe()" class="bg-[#d4af37]/20 border border-[#d4af37]/40 text-[#d4af37] text-xs px-3 py-2 rounded-xl font-semibold whitespace-nowrap">📍 Near Me</button>
-          <button type="button" onclick="resetFilter()" class="bg-[#26231e] text-[#d4af37] text-xs px-3 py-2 rounded-xl font-semibold">Reset</button>
+
+        <!-- Category & Saved Pills -->
+        <div id="catFilterBar" class="flex gap-2 overflow-x-auto pt-1 pb-0.5">
+          <button type="button" data-cat="all" onclick="setPinCategory('all')" class="cat-pill whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold border bg-[#d4af37] text-black border-[#d4af37]">✨ सर्व (All)</button>
+          <button type="button" data-cat="saved" onclick="setPinCategory('saved')" class="cat-pill whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold border bg-[#0e0d0b] text-[#f5f0e6] border-[#d4af37]/25">❤️ Saved</button>
+          <button type="button" data-cat="fort" onclick="setPinCategory('fort')" class="cat-pill whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold border bg-[#0e0d0b] text-[#f5f0e6] border-[#d4af37]/25">🏰 किल्ले</button>
+          <button type="button" data-cat="waterfall" onclick="setPinCategory('waterfall')" class="cat-pill whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold border bg-[#0e0d0b] text-[#f5f0e6] border-[#d4af37]/25">🌊 धबधबे</button>
+          <button type="button" data-cat="temple" onclick="setPinCategory('temple')" class="cat-pill whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold border bg-[#0e0d0b] text-[#f5f0e6] border-[#d4af37]/25">🛕 मंदिरे</button>
+        </div>
+
+        <!-- Search & Action Controls -->
+        <div class="flex gap-1.5 pt-1 flex-wrap sm:flex-nowrap">
+          <input type="text" id="searchInput" oninput="renderPlaces()" placeholder="किंवा थेट नाव शोधा (उदा. वेरूळ, रायगड)..." class="flex-1 min-w-[150px] bg-[#0e0d0b] border border-[#d4af37]/25 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#d4af37]" />
+          <button type="button" id="voiceSearchBtn" onclick="startVoiceSearch()" class="bg-[#26231e] border border-[#d4af37]/30 text-[#d4af37] text-xs px-2.5 py-2 rounded-xl font-bold">🎙️</button>
+          <button type="button" id="nearMeBtn" onclick="sortByNearMe()" class="bg-[#d4af37]/20 border border-[#d4af37]/40 text-[#d4af37] text-xs px-2.5 py-2 rounded-xl font-semibold whitespace-nowrap">📍 Near Me</button>
+          <button type="button" onclick="resetFilter()" class="bg-[#26231e] text-[#d4af37] text-xs px-2.5 py-2 rounded-xl font-semibold">Reset</button>
+          <button type="button" onclick="openSurprisePlace()" class="bg-[#26231e] border border-[#d4af37]/30 text-[#d4af37] text-xs px-2.5 py-2 rounded-xl font-bold">🎲</button>
         </div>
       </div>
     </section>
 
+    <!-- Multi-Stop Trip Banner (Visible in Saved tab) -->
+    <div id="tripRouteBanner" class="hidden px-4 max-w-5xl mx-auto mb-4">
+      <div class="bg-gradient-to-r from-[#1b1915] to-[#262117] border border-[#d4af37]/40 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-bold text-[#d4af37]">🛣️ तुमचा सेव्ह केलेला रोड-ट्रिप प्लॅन</p>
+          <p class="text-[11px] text-[#b8b0a2]">सर्व सेव्ह केलेल्या ठिकाणांचा एकत्र नकाशा पहा</p>
+        </div>
+        <button type="button" onclick="buildSavedTripRoute()" class="bg-[#d4af37] text-black font-bold text-xs px-3.5 py-2 rounded-xl whitespace-nowrap">🗺️ ट्रिप रूट उघडा</button>
+      </div>
+    </div>
+
+    <!-- Live Counter Bar -->
+    <div class="px-4 max-w-5xl mx-auto mb-3 flex items-center justify-between text-xs text-[#b8b0a2]">
+      <span id="placeCountText" class="text-[#d4af37] font-semibold">📍 ठिकाणे लोड होत आहेत...</span>
+      <span class="text-[10px] bg-[#1b1915] border border-[#d4af37]/25 px-2.5 py-0.5 rounded-full">Live Sync ✓</span>
+    </div>
+
+    <!-- Places Grid -->
     <main id="placesGrid" class="px-4 pb-12 max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></main>
   </div>
 
+  <!-- Back to Top -->
+  <button type="button" id="backTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-5 right-5 z-40 hidden bg-[#d4af37] text-black font-extrabold w-10 h-10 rounded-full shadow-lg text-base">↑</button>
+
+  <!-- Footer -->
   <footer class="border-t border-[#d4af37]/25 bg-[#14120f] px-4 py-7 text-center">
     <p class="text-[10px] uppercase tracking-[0.25em] text-[#d4af37] mb-1">Created & Developed By</p>
     <h3 class="font-display text-lg font-bold text-[#f5f0e6]">Sarthak Joshi</h3>
@@ -92,26 +172,87 @@
       <a href="https://www.instagram.com/sarthakjoshiii" target="_blank" class="bg-[#1b1915] border border-[#d4af37]/35 text-[#d4af37] px-4 py-1.5 rounded-full">Instagram</a>
       <a href="https://www.youtube.com/@sxiiistudios" target="_blank" class="bg-[#1b1915] border border-[#d4af37]/35 text-[#f5f0e6] px-4 py-1.5 rounded-full">YouTube</a>
     </div>
-    <p class="text-[11px] text-[#7a7469]">© 2026 PinDrop India</p>
+    <p id="footerCopyright" class="text-[11px] text-[#7a7469] cursor-pointer select-none">© 2026 PinDrop India</p>
   </footer>
 
   <!-- Detail Modal -->
   <div id="detailModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm overflow-y-auto p-4">
     <div class="bg-[#171512] border border-[#d4af37]/30 rounded-2xl max-w-lg mx-auto overflow-hidden my-4">
-      <img id="modalImg" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Place" class="w-full h-56 object-cover" />
+      <img id="modalImg" onclick="zoomModalImg()" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Place" class="w-full h-56 object-cover cursor-zoom-in" />
       <div class="p-5">
         <div class="flex justify-between items-start gap-2">
           <h3 id="modalTitle" class="font-royal text-2xl text-[#d4af37]"></h3>
           <button type="button" onclick="closeModal('detailModal')" class="text-sm bg-[#26231e] px-3 py-1 rounded-lg">✕</button>
         </div>
         <p id="modalMeta" class="text-xs text-[#d4af37] mt-1 mb-3"></p>
-        <p id="modalDesc" class="text-sm text-[#e6dfd3] mb-4 leading-relaxed"></p>
+
+        <!-- Fuel & Compass Widgets -->
+        <div class="grid grid-cols-2 gap-2 mb-3">
+          <div class="bg-[#0e0d0b] border border-[#d4af37]/25 rounded-xl p-2.5 text-center">
+            <p class="text-[10px] text-[#b8b0a2]">⛽ अंदाजे बाईक खर्च (येऊन-जाऊन)</p>
+            <p class="text-xs font-bold text-[#d4af37] mt-0.5" id="estFuelCost">Near Me दाबा</p>
+          </div>
+          <div class="bg-[#0e0d0b] border border-[#d4af37]/25 rounded-xl p-2.5 text-center">
+            <p class="text-[10px] text-[#b8b0a2]">🧭 लाइव्ह दिशा (Compass)</p>
+            <p class="text-xs font-bold text-[#f5f0e6] mt-0.5" id="liveCompassVal">उत्तर (N) • 0°</p>
+          </div>
+        </div>
+
+        <!-- Audio Guide Button -->
+        <button type="button" id="listenDescBtn" onclick="toggleAudioGuide()" class="inline-flex items-center gap-1.5 bg-[#26231e] border border-[#d4af37]/35 text-[#d4af37] text-[11px] font-semibold px-3 py-1.5 rounded-full mb-3">
+          🔊 माहिती ऐका (Audio Guide)
+        </button>
+
+        <p id="modalDesc" class="text-sm text-[#e6dfd3] mb-4 leading-relaxed whitespace-pre-line"></p>
+
+        <!-- Photography Guide & History -->
+        <div class="mb-4 bg-gradient-to-br from-[#1b1915] to-[#12100d] border border-[#d4af37]/35 rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between border-b border-[#d4af37]/20 pb-1.5">
+            <span class="text-xs font-bold text-[#d4af37]">🎬 फोटो काढण्याची पद्धत & माहिती</span>
+            <span class="text-[10px] bg-[#d4af37]/15 text-[#d4af37] px-2 py-0.5 rounded-full">Pro Tip</span>
+          </div>
+          <div class="text-xs text-[#e6dfd3] space-y-1.5 leading-relaxed">
+            <p><strong class="text-[#d4af37]">📸 बेस्ट अँगल:</strong> <span id="pgAngle"></span></p>
+            <p><strong class="text-[#d4af37]">⏰ उत्तम वेळ:</strong> <span id="pgTime"></span></p>
+            <p><strong class="text-[#d4af37]">🏛️ खास माहिती:</strong> <span id="pgInfo"></span></p>
+          </div>
+        </div>
+
+        <!-- Personal Note -->
+        <div class="mb-4 bg-[#0e0d0b] border border-[#d4af37]/25 rounded-xl p-2.5">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-semibold text-[#d4af37]">📝 माझी प्रवास नोंद (Personal Note)</span>
+            <span id="noteSavedTag" class="text-[10px] text-green-400 hidden">सेव्ह झाले ✓</span>
+          </div>
+          <textarea id="placeNoteInput" oninput="saveCurrentNote()" rows="2" placeholder="या ठिकाणाबद्दल तुमची वैयक्तिक टीप किंवा प्लॅन लिहा..." class="w-full bg-transparent text-xs text-[#f5f0e6] focus:outline-none resize-none"></textarea>
+        </div>
+
+        <!-- Packing Checklist -->
+        <div class="mb-4 bg-[#0e0d0b] border border-[#d4af37]/20 rounded-xl p-2.5">
+          <p class="text-[11px] font-semibold text-[#d4af37] mb-2">🎒 प्रवास पॅकिंग चेकलिस्ट (Tap to Tick)</p>
+          <div id="packPills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Action Buttons -->
         <a id="modalMapBtn" href="#" target="_blank" class="block w-full text-center bg-[#d4af37] text-black font-bold py-2.5 rounded-xl text-sm">
           🧭 <span id="t-goMap">लोकेशनवर जा (Google Maps)</span>
         </a>
         <a id="waShareBtn" href="#" target="_blank" class="block w-full text-center bg-[#25D366] text-black font-bold py-2.5 rounded-xl text-sm mt-2">
           📲 <span id="t-waShare">WhatsApp वर मित्रांना शेअर करा</span>
         </a>
+        <button type="button" id="instaCardBtn" onclick="downloadStoryCard()" class="block w-full text-center bg-gradient-to-r from-[#d4af37] via-[#f3d06b] to-[#d4af37] text-black font-extrabold py-2.5 rounded-xl text-xs mt-2">
+          📸 Instagram Story Card डाउनलोड करा
+        </button>
+        <div class="grid grid-cols-2 gap-2 mt-2">
+          <button type="button" id="copyGpsBtn" onclick="copyCurrentGps()" class="text-center bg-[#26231e] border border-[#d4af37]/30 text-[#d4af37] font-semibold py-2 rounded-xl text-xs">📋 GPS कॉपी करा</button>
+          <button type="button" id="copyTripCardBtn" onclick="copyFullTripText()" class="text-center bg-[#1b1915] border border-[#d4af37]/30 text-[#f5f0e6] font-semibold py-2 rounded-xl text-xs">📄 माहिती कॉपी करा</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2 mt-2">
+          <a id="placeWeatherLink" href="#" target="_blank" class="text-center bg-[#0e0d0b] border border-[#d4af37]/25 text-[#f5f0e6] text-xs font-semibold py-2 rounded-xl">🌤️ हवामान</a>
+          <a id="placeHotelLink" href="#" target="_blank" class="text-center bg-[#0e0d0b] border border-[#d4af37]/25 text-[#f5f0e6] text-xs font-semibold py-2 rounded-xl">🏨 हॉटेल्स</a>
+          <a id="placeFoodLink" href="#" target="_blank" class="text-center bg-[#0e0d0b] border border-[#d4af37]/25 text-[#f5f0e6] text-xs font-semibold py-2 rounded-xl">🍽️ खाणे / नाश्ता</a>
+          <a id="placeFuelLink" href="#" target="_blank" class="text-center bg-[#0e0d0b] border border-[#d4af37]/25 text-[#f5f0e6] text-xs font-semibold py-2 rounded-xl">⛽ पेट्रोल पंप</a>
+        </div>
       </div>
     </div>
   </div>
@@ -131,14 +272,46 @@
           <select id="pTaluka" required class="bg-[#0e0d0b] border border-[#d4af37]/25 rounded-xl px-2 py-2 text-xs"></select>
         </div>
         <textarea id="pDesc" rows="2" required placeholder="या ठिकाणाची खासियत लिहा..." class="w-full bg-[#0e0d0b] border border-[#d4af37]/25 rounded-xl px-3 py-2"></textarea>
+        <input type="text" id="pPhotoTip" placeholder="📸 बेस्ट फोटो टिप (उदा. सकाळी ८ वाजता उजव्या बाजूने फोटो घ्या)" class="w-full bg-[#0e0d0b] border border-[#d4af37]/25 rounded-xl px-3 py-2 text-xs" />
         <div class="flex gap-2">
           <input type="number" step="any" id="pLat" required placeholder="Latitude" class="w-1/2 bg-[#0e0d0b] border border-[#d4af37]/25 rounded-xl px-3 py-2 text-xs" />
           <input type="number" step="any" id="pLng" required placeholder="Longitude" class="w-1/2 bg-[#0e0d0b] border border-[#d4af37]/25 rounded-xl px-3 py-2 text-xs" />
         </div>
-        <button type="button" id="gpsBtn" onclick="getGPS()" class="w-full bg-[#26231e] text-[#d4af37] py-2 rounded-xl text-xs font-semibold">📍 आत्ताचे GPS लोकेशन घ्या</button>
-        <input type="file" id="pPhoto" accept="image/*" required class="w-full text-xs text-[#b8b0a2]" />
+            <button type="button" id="gpsBtn" onclick="getGPS()" class="w-full bg-[#26231e] text-[#d4af37] py-2 rounded-xl text-xs font-semibold">📍 आत्ताचे GPS लोकेशन घ्या</button>
+        <input type="file" id="pPhoto" accept="image/*" required onchange="previewUploadPhoto(this)" class="w-full text-xs text-[#b8b0a2]" />
+        <div id="uploadPreviewBox" class="hidden rounded-xl overflow-hidden border border-[#d4af37]/30 relative">
+          <img id="uploadPreviewImg" class="w-full h-36 object-cover" />
+          <span class="absolute bottom-1.5 right-2 bg-black/75 text-[#d4af37] text-[10px] px-2 py-0.5 rounded">Preview ✓</span>
+        </div>
         <button type="submit" id="submitBtn" class="w-full bg-[#d4af37] text-black font-bold py-2.5 rounded-xl">सबमिट करा (Publish)</button>
       </form>
+    </div>
+  </div>
+
+  <!-- Fullscreen Zoom Overlay -->
+  <div id="imgZoomOverlay" onclick="this.classList.add('hidden')" class="fixed inset-0 z-[60] hidden bg-black/95 flex items-center justify-center p-2 cursor-zoom-out">
+    <img id="zoomedFullImg" class="max-w-full max-h-full rounded-xl object-contain" />
+    <button type="button" class="absolute top-4 right-4 bg-[#d4af37] text-black font-bold px-3 py-1.5 rounded-full text-xs">✕ बंद करा</button>
+  </div>
+
+  <!-- Cinematic Reel Overlay -->
+  <div id="cinematicReelOverlay" class="fixed inset-0 z-[70] hidden bg-black flex flex-col justify-between p-5">
+    <div class="flex justify-between items-center z-10">
+      <span class="text-xs font-display font-bold text-[#d4af37] tracking-widest">📍 PINDROP REEL</span>
+      <button type="button" onclick="closeReelMode()" class="bg-white/15 backdrop-blur text-white text-xs font-bold px-3.5 py-1.5 rounded-full">✕ बंद करा</button>
+    </div>
+    <div class="relative flex-1 my-4 rounded-2xl overflow-hidden border border-[#d4af37]/30 flex items-end">
+      <img id="reelSlideImg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[4000ms] ease-out scale-100" />
+      <div class="relative z-10 w-full bg-gradient-to-t from-black via-black/75 to-transparent p-5">
+        <p id="reelSlideLoc" class="text-xs text-[#d4af37] font-semibold mb-1"></p>
+        <h3 id="reelSlideTitle" class="font-royal text-2xl text-white mb-1"></h3>
+        <p id="reelSlideDesc" class="text-xs text-[#e6dfd3] line-clamp-2"></p>
+      </div>
+    </div>
+    <div class="flex justify-between items-center gap-3 z-10">
+      <button type="button" onclick="stepReel(-1)" class="bg-[#1b1915] border border-[#d4af37]/30 text-[#d4af37] px-4 py-2 rounded-xl text-xs font-bold">◀ मागे</button>
+      <button type="button" onclick="openReelPlace()" class="flex-1 bg-[#d4af37] text-black font-bold py-2.5 rounded-xl text-xs">📍 हे ठिकाण उघडा</button>
+      <button type="button" onclick="stepReel(1)" class="bg-[#1b1915] border border-[#d4af37]/30 text-[#d4af37] px-4 py-2 rounded-xl text-xs font-bold">पुढे ▶</button>
     </div>
   </div>
 
@@ -148,8 +321,15 @@
     const SUPABASE_KEY = 'Sb_publishable_NyHEIJOqfIQmCkYJI9O-sA_RodicJs_';
     let sb = null;
     try { if (window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (e) {}
-    let currentLang = 'mr', selState = '', selDist = '', selTaluka = '';
-    let userLat = null, userLng = null;
+
+    let currentLang = 'mr', selState = '', selDist = '', selTaluka = '', activeCat = 'all';
+    let userLat = null, userLng = null, activeDetailId = '';
+    let savedIds = JSON.parse(localStorage.getItem('pindrop_saved') || '[]');
+    let likedPlaces = JSON.parse(localStorage.getItem('pindrop_likes') || '{}');
+    let myLikedIds = JSON.parse(localStorage.getItem('pindrop_my_likes') || '[]');
+    let tripNotes = JSON.parse(localStorage.getItem('pindrop_notes') || '{}');
+    let checkedList = JSON.parse(localStorage.getItem('pindrop_packing') || '[]');
+    let isAdmin = sessionStorage.getItem('pindrop_admin') === '1';
 
     const indiaData = {
       "Maharashtra": {
@@ -163,15 +343,40 @@
         "Kolhapur": ["Karvir", "Panhala", "Shahuwadi", "Radhanagari", "Gaganbawada", "Kagal", "Gadhinglaj", "Chandgad", "Ajra", "Bhudargad", "Hatkanangale", "Shirol"],
         "Ratnagiri": ["Ratnagiri", "Dapoli", "Guhagar", "Chiplun", "Sangameshwar", "Lanja", "Rajapur", "Mandangad", "Khed"],
         "Sindhudurg": ["Malvan", "Vengurla", "Sawantwadi", "Kankavli", "Kudal", "Devgad", "Vaibhavwadi", "Dodamarg"],
-        "Buldhana": ["Buldhana", "Lonar", "Mehkar", "Chikhli", "Shegaon", "Khamgaon", "Malkapur", "Jalgaon Jamod", "Nandura", "Sindkhed Raja"],
+        "Solapur": ["Solapur North", "Solapur South", "Pandharpur", "Akkalkot", "Barshi", "Madha", "Karmala", "Malshiras", "Sangola", "Mangalwedha", "Mohol"],
+        "Sangli": ["Miraj", "Walwa (Islampur)", "Tasgaon", "Khanapur (Vita)", "Atpadi", "Jat", "Kavathemahankal", "Palus", "Kadegaon", "Shirala"],
+        "Latur": ["Latur", "Udgir", "Nilanga", "Ausa", "Ahmedpur", "Chakur", "Renapur", "Deoni", "Shirur Anantpal", "Jalkot"],
+        "Dharashiv": ["Dharashiv", "Tuljapur", "Omerga", "Kalamb", "Paranda", "Bhum", "Lohara", "Washi"],
+        "Parbhani": ["Parbhani", "Jintur", "Gangakhed", "Pathri", "Selu", "Manwath", "Purna", "Palam", "Sonpeth"],
+        "Hingoli": ["Hingoli", "Basmath", "Kalamnuri", "Sengaon", "Aundha Nagnath"],
         "Jalna": ["Jalna", "Ambad", "Bhokardan", "Badnapur", "Partur", "Ghansawangi", "Mantha", "Jafrabad"],
         "Nanded": ["Nanded", "Mahur", "Kinwat", "Hadgaon", "Deglur", "Mukhed", "Kandhar", "Loha", "Biloli"],
-        "Nagpur": ["Nagpur", "Ramtek", "Kamptee", "Umred", "Katol", "Savner"],
+        "Buldhana": ["Buldhana", "Lonar", "Mehkar", "Chikhli", "Shegaon", "Khamgaon", "Malkapur", "Jalgaon Jamod", "Nandura", "Sindkhed Raja"],
+        "Jalgaon": ["Jalgaon", "Bhusawal", "Chalisgaon", "Jamner", "Amalner", "Chopda", "Pachora", "Raver", "Yawal", "Muktainagar"],
+        "Dhule": ["Dhule", "Sakri", "Shirpur", "Sindkheda"],
+        "Nandurbar": ["Nandurbar", "Shahada", "Taloda", "Akkalkuwa", "Navapur"],
+        "Palghar": ["Palghar", "Vasai", "Dahanu", "Talasari", "Jawhar", "Mokhada", "Vada", "Vikramgad"],
+        "Thane": ["Thane", "Kalyan", "Bhiwandi", "Murbad", "Shahapur"],
         "Mumbai": ["Mumbai City", "Andheri", "Borivali", "Kurla"],
-        "Thane": ["Thane", "Kalyan", "Bhiwandi", "Murbad", "Shahapur"]
+        "Nagpur": ["Nagpur", "Ramtek", "Kamptee", "Umred", "Katol", "Savner"],
+        "Amravati": ["Amravati", "Chikhaldara", "Achalpur", "Warud", "Morshi"],
+        "Akola": ["Akola", "Balapur", "Patur", "Telhara", "Akot"],
+        "Washim": ["Washim", "Karanja", "Risod", "Malegaon", "Mangrulpir"],
+        "Yavatmal": ["Yavatmal", "Pusad", "Umarkhed", "Wani", "Digras"],
+        "Wardha": ["Wardha", "Hinganghat", "Arvi", "Deoli", "Seloo"],
+        "Bhandara": ["Bhandara", "Tumsar", "Sakoli", "Pauni", "Mohadi"],
+        "Gondia": ["Gondia", "Tirora", "Arjuni Morgaon", "Amgaon", "Deori"],
+        "Chandrapur": ["Chandrapur", "Ballarpur", "Warora", "Bhadravati", "Chimur", "Brahmapuri"],
+        "Gadchiroli": ["Gadchiroli", "Aheri", "Armori", "Desaiganj", "Chamorshi"]
       },
-      "Bihar": { "Patna": ["Patna Sadar", "Danapur", "Barh"], "Gaya": ["Gaya Town", "Bodh Gaya"], "Nalanda": ["Bihar Sharif", "Rajgir"] },
-      "Jammu & Kashmir": { "Srinagar": ["Srinagar", "Khanyar"], "Anantnag": ["Pahalgam", "Anantnag"], "Baramulla": ["Gulmarg", "Baramulla"], "Reasi": ["Katra (Vaishno Devi)"] },
+      "Rajasthan": { "Jaipur": ["Jaipur", "Amer"], "Udaipur": ["Udaipur", "Girwa"], "Jaisalmer": ["Jaisalmer", "Sam"] },
+      "Kerala": { "Idukki": ["Munnar", "Devikulam"], "Alappuzha": ["Alappuzha (Alleppey)"], "Wayanad": ["Vythiri", "Kalpetta"] },
+      "Tamil Nadu": { "Nilgiris": ["Ooty", "Coonoor"], "Dindigul": ["Kodaikanal"], "Ramanathapuram": ["Rameswaram"] },
+      "Gujarat": { "Kutch": ["Bhuj", "Rann of Kutch"], "Devbhumi Dwarka": ["Dwarka"], "Narmada": ["Kevadia (Statue of Unity)"] },
+      "Uttar Pradesh": { "Varanasi": ["Varanasi"], "Agra": ["Agra"], "Ayodhya": ["Ayodhya"] },
+      "Madhya Pradesh": { "Ujjain": ["Ujjain"], "Narmadapuram": ["Pachmarhi"] },
+      "Bihar": { "Patna": ["Patna Sadar", "Danapur"], "Gaya": ["Gaya Town", "Bodh Gaya"], "Nalanda": ["Bihar Sharif", "Rajgir"] },
+      "Jammu & Kashmir": { "Srinagar": ["Srinagar"], "Anantnag": ["Pahalgam"], "Baramulla": ["Gulmarg"], "Reasi": ["Katra (Vaishno Devi)"] },
       "Goa": { "North Goa": ["Calangute", "Panaji"], "South Goa": ["Margao", "Palolem"] },
       "Karnataka": { "Vijayanagara": ["Hampi"], "Uttara Kannada": ["Gokarna", "Karwar", "Murdeshwar"] },
       "Uttarakhand": { "Rudraprayag": ["Kedarnath"], "Chamoli": ["Badrinath"], "Dehradun": ["Rishikesh", "Mussoorie"] },
@@ -180,10 +385,20 @@
     };
 
     const uiText = {
-      mr: { heroTitle: "भारताची प्रसिद्ध आणि लपलेली रत्ने शोधा", heroSub: "फक्त राज्य दाबा → जिल्हा दाबा → तालुका निवडा!", addBtn: "फोटो & ठिकाण जोडा", shareSite: "साईट शेअर करा", lblSt: "१. राज्य निवडा (State):", lblDt: "२. जिल्हा निवडा (District):", lblTl: "३. तालुका निवडा (Taluka):", searchPh: "किंवा थेट नाव शोधा...", cardBtn: "माहिती पहा", goMap: "लोकेशनवर जा (Google Maps)", waShare: "WhatsApp वर मित्रांना शेअर करा" },
-      hi: { heroTitle: "भारत के प्रसिद्ध और छिपे हुए रत्न खोजें", heroSub: "बस राज्य दबाएं → जिला दबाएं → तालुका चुनें!", addBtn: "फोटो और स्थान जोड़ें", shareSite: "साइट शेयर करें", lblSt: "१. राज्य चुनें (State):", lblDt: "२. जिला चुनें (District):", lblTl: "३. तालुका चुनें (Taluka):", searchPh: "या सीधे नाम खोजें...", cardBtn: "जानकारी देखें", goMap: "लोकेशन पर जाएं (Google Maps)", waShare: "WhatsApp पर दोस्तों को शेयर करें" },
-      en: { heroTitle: "Discover India's Iconic & Secret Places", heroSub: "Tap State → Tap District → Tap Taluka!", addBtn: "Post Photo & Place", shareSite: "Share Website", lblSt: "1. Select State:", lblDt: "2. Select District:", lblTl: "3. Select Taluka:", searchPh: "Or search place directly...", cardBtn: "View Details", goMap: "Navigate on Google Maps", waShare: "Share with Friends on WhatsApp" }
+      mr: { heroTitle: "भारताची प्रसिद्ध आणि लपलेली रत्ने शोधा", heroSub: "फक्त राज्य दाबा → जिल्हा दाबा → तालुका निवडा!", addBtn: "फोटो & ठिकाण जोडा", shareSite: "शेअर करा", lblSt: "१. राज्य निवडा (State):", lblDt: "२. जिल्हा निवडा (District):", lblTl: "३. तालुका निवडा (Taluka):", searchPh: "किंवा थेट नाव शोधा...", cardBtn: "माहिती पहा", goMap: "लोकेशनवर जा (Google Maps)", waShare: "WhatsApp वर मित्रांना शेअर करा" },
+      hi: { heroTitle: "भारत के प्रसिद्ध और छिपे हुए रत्न खोजें", heroSub: "बस राज्य दबाएं → जिला दबाएं → तालुका चुनें!", addBtn: "फोटो और स्थान जोड़ें", shareSite: "शेयर करें", lblSt: "१. राज्य चुनें (State):", lblDt: "२. जिला चुनें (District):", lblTl: "३. तालुका चुनें (Taluka):", searchPh: "या सीधे नाम खोजें...", cardBtn: "जानकारी देखें", goMap: "लोकेशन पर जाएं (Google Maps)", waShare: "WhatsApp पर दोस्तों को शेयर करें" },
+      en: { heroTitle: "Discover India's Iconic & Secret Places", heroSub: "Tap State → Tap District → Tap Taluka!", addBtn: "Post Photo & Place", shareSite: "Share", lblSt: "1. Select State:", lblDt: "2. Select District:", lblTl: "3. Select Taluka:", searchPh: "Or search place directly...", cardBtn: "View Details", goMap: "Navigate on Google Maps", waShare: "Share with Friends on WhatsApp" }
     };
+
+    const photoGuides = {
+      '1': { angle: 'कॅमेरा ०.५x (Wide Angle) वर ठेवून कैलास मंदिराच्या वरच्या गॅलरीतून किंवा मुख्य प्रवेशद्वाराच्या खालून वरच्या दिशेने (Low Angle) फोटो घ्या.', time: 'सकाळी ८ ते १० किंवा दुपारी ४ ते ५:३० (Golden Hour).', info: 'राष्ट्रकूट राजा कृष्ण प्रथम यांनी ८व्या शतकात हे मंदिर एकाच महाकाय खडकात वरून खाली कोरून घडवले आहे.' },
+      '2': { angle: 'महादरवाजा किंवा राजसदरेवरून टकमक टोकाकडे तोंड करून वाइड शॉट घ्या. धुक्यात राजसदरेच्या कमानीमधून फ्रेम-इन-फ्रेम शॉट अप्रतिम येतो.', time: 'सकाळी ६:३० ते ९.', info: '१६७४ मध्ये छत्रपती शिवाजी महाराजांचा राज्याभिषेक याच किल्ल्यावर झाला.' },
+      '3': { angle: 'धबधब्याच्या खालच्या दगडांवरून Portrait मोड किंवा Slow Shutter वापरून पाण्याचा प्रवाह मऊ दिसेल असा फोटो काढा.', time: 'सकाळी ९ ते ११.', info: 'कपिल मुनींच्या तपोभूमीमुळे या ठिकाणाला कपिलधार नाव पडले.' },
+      '4': { angle: 'मंदिराच्या मुख्य शिखराचा समोरून सिमेट्रिकल शॉट घ्या; संध्याकाळच्या रोषणाईत शिखर भव्य दिसते.', time: 'संध्याकाळी ६:३० नंतर.', info: 'भारतातील १२ ज्योतिर्लिंगांपैकी एक अत्यंत जागृत स्थान.' },
+      '5': { angle: 'चांदमिनारच्या पायथ्याशी उभे राहून खालून वरच्या बाजूला किल्ल्याचा बुरुज आणि चांदमिनार एकाच फ्रेममध्ये घ्या.', time: 'सकाळी ७:३० ते ९:३०.', info: 'यादव काळात बांधलेला हा देवगिरी किल्ला त्याच्या अभेद्य खंदक आणि तटबंदीसाठी प्रसिद्ध आहे.' },
+      '6': { angle: 'मंदिर परिसरातील सुवर्ण कळस आणि मुख्य गोपुरम पार्श्वभूमीवर ठेवून शॉट घ्या.', time: 'सकाळी ६ ते ८ दरम्यान.', info: 'शेषाद्री पर्वतरांगांच्या सात टेकड्यांवर वसलेले पवित्र तीर्थक्षेत्र.' }
+    };
+    const defaultGuide = { angle: 'सूर्याचा प्रकाश समोरून येईल अशा दिशेने उभे राहून थोडा खालच्या अँगलने वाइड शॉट घ्या.', time: 'सकाळी ७ ते ९:३० किंवा संध्याकाळी ४:३० ते ६.', info: 'स्थानिक निसर्गाचा आदर राखून या ठिकाणाचे सौंदर्य अनुभवा.' };
 
     const defaultPlaces = [
       { id: '1', name: { mr: "वेरूळ लेणी (Ellora Caves)", hi: "एलोरा की गुफाएं", en: "Ellora Caves" }, state: "Maharashtra", district: "Chhatrapati Sambhajinagar", taluka: "Khuldabad", desc: { mr: "अखंड दगडात कोरलेले अद्भुत कैलास मंदिर.", hi: "एक ही चट्टान में बना कैलाश मंदिर।", en: "Monolithic rock-cut Kailasa Temple." }, lat: 20.0268, lng: 75.1771, img: "https://images.unsplash.com/photo-1623059508779-2542c6e83753?auto=format&fit=crop&w=800&q=80" },
@@ -191,17 +406,30 @@
       { id: '3', name: { mr: "कपिलधार धबधबा (Kapildhara)", hi: "कपिलधार झरना", en: "Kapildhara Waterfall" }, state: "Maharashtra", district: "Beed", taluka: "Beed", desc: { mr: "बीड जवळील निसर्गरम्य धबधबा आणि शांत मंदिर परिसर.", hi: "बीड के पास स्थित सुंदर झरना।", en: "Scenic waterfall and temple near Beed." }, lat: 18.9285, lng: 75.6761, img: "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=800&q=80" },
       { id: '4', name: { mr: "परळी वैजनाथ ज्योतिर्लिंग", hi: "परली वैजनाथ मंदिर", en: "Parli Vaijnath Temple" }, state: "Maharashtra", district: "Beed", taluka: "Parli", desc: { mr: "भारतातील बारा ज्योतिर्लिंगांपैकी एक पवित्र तीर्थक्षेत्र.", hi: "बारह ज्योतिर्लिंगों में से एक पवित्र धाम।", en: "One of the twelve sacred Jyotirlinga temples." }, lat: 18.8486, lng: 76.5189, img: "https://images.unsplash.com/photo-1600100397608-f010f423b971?auto=format&fit=crop&w=800&q=80" },
       { id: '5', name: { mr: "दौलताबाद (देवगिरी) किल्ला", hi: "दौलताबाद किला", en: "Daulatabad Fort" }, state: "Maharashtra", district: "Chhatrapati Sambhajinagar", taluka: "Chhatrapati Sambhajinagar", desc: { mr: "अभेद्य तटबंदी असलेला ऐतिहासिक किल्ला.", hi: "अभेद्य किलेबंदी वाला ऐतिहासिक किला।", en: "Invincible 12th-century hill fortress." }, lat: 19.9428, lng: 75.2131, img: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80" },
-      { id: '6', name: { mr: "तिरुपती बालाजी मंदिर", hi: "तिरुपति बालाजी मंदिर", en: "Tirupati Balaji Temple" }, state: "Andhra Pradesh", district: "Tirupati", taluka: "Tirupati (Tirumala)", desc: { mr: "तिरुमला टेकड्यांवर वसलेले श्री वेंकटेश्वर मंदिर.", hi: "तिरुमला पहाड़ियों पर स्थित पवित्र मंदिर।", en: "Sacred hill temple of Lord Venkateswara." }, lat: 13.6833, lng: 79.3472, img: "https://images.unsplash.com/photo-1623059508779-2542c6e83753?auto=format&fit=crop&w=800&q=80" }
+      { id: '6', name: { mr: "तिरुपती बालाजी मंदिर", hi: "तिरुपति बालाजी मंदिर", en: "Tirupati Balaji Temple" }, state: "Andhra Pradesh", district: "Tirupati", taluka: "Tirupati (Tirumala)", desc: { mr: "तिरुमला टेकड्यांवर वसलेले श्री वेंकटेश्वर मंदिर.", hi: "तिरुमला पहाड़ियों पर स्थित पवित्र मंदिर।", en: "Sacred hill temple of Lord Venkateswara." }, lat: 13.6833, lng: 79.3472, img: "https://images.unsplash.com/photo-1623059508779-2542c6e83753?auto=format&fit=crop&w=800&q=80" },
+      { id: '7', name: { mr: "मुन्नार चहाचे मळे (Munnar)", hi: "मुन्नार चाय के बागान", en: "Munnar Tea Gardens" }, state: "Kerala", district: "Idukki", taluka: "Munnar", desc: { mr: "हिरव्यागार डोंगररांगा आणि धुक्याने वेढलेले निसर्गरम्य हिल स्टेशन.", hi: "हरे-भरे चाय के बागानों से घिरा हिल स्टेशन।", en: "Lush green tea plantations in Kerala." }, lat: 10.0889, lng: 77.0595, img: "https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=800&q=80" },
+      { id: '8', name: { mr: "आमेर किल्ला, जयपूर (Amer Fort)", hi: "आमेर का किला, जयपुर", en: "Amer Fort, Jaipur" }, state: "Rajasthan", district: "Jaipur", taluka: "Amer", desc: { mr: "राजस्थानी स्थापत्यकलेचा भव्य नमुना आणि आरसा महाल.", hi: "राजस्थानी वास्तुकला का भव्य नमूना।", en: "Majestic sandstone hill fort in Jaipur." }, lat: 26.9855, lng: 75.8513, img: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80" },
+      { id: '9', name: { mr: "श्री महाकालेश्वर मंदिर, उज्जैन", hi: "श्री महाकालेश्वर मंदिर", en: "Mahakaleshwar Jyotirlinga" }, state: "Madhya Pradesh", district: "Ujjain", taluka: "Ujjain", desc: { mr: "बारा ज्योतिर्लिंगांपैकी एक दक्षिणमुखी पवित्र ज्योतिर्लिंग.", hi: "बारह ज्योतिर्लिंगों में से एक पवित्र ज्योतिर्लिंग।", en: "Sacred Jyotirlinga temple in Ujjain." }, lat: 23.1828, lng: 75.7682, img: "https://images.unsplash.com/photo-1600100397608-f010f423b971?auto=format&fit=crop&w=800&q=80" }
     ];
 
     let allPlaces = [...defaultPlaces];
 
     function calcDistanceKm(lat1, lon1, lat2, lon2) {
-      const R = 6371;
-      const dLat = (lat2 - lat1) * Math.PI / 180;
-      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
       const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
       return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
+
+    function updateRankAndStats() {
+      const xp = (savedIds.length * 20) + (myLikedIds.length * 10) + (Object.keys(tripNotes).length * 15);
+      let rank = '🧭 Rookie Explorer';
+      if (xp >= 200) rank = '👑 Bharat Legend';
+      else if (xp >= 100) rank = '🏔️ Pro Adventurer';
+      else if (xp >= 40) rank = '🎒 Trailblazer';
+      document.getElementById('userRankTitle').innerText = rank;
+      document.getElementById('userPointsText').innerText = `${xp} XP`;
+      document.getElementById('statStatesCount').innerText = Object.keys(indiaData).length;
+      document.getElementById('statPlacesTotal').innerText = allPlaces.length;
     }
 
     function renderBars() {
@@ -217,1166 +445,462 @@
       } else talukaBox.classList.add('hidden');
     }
 
-    function pickState(s) { selState = (selState === s) ? '' : s; selDist = ''; selTaluka = ''; renderBars(); renderPlaces(); 
-    <!-- तुकडा ६: Live Place Counter & Smooth Loading Indicator -->
-<script>
-  (function() {
-    // 1. Add Live Counter & Status Bar above Places Grid
-    const grid = document.getElementById('placesGrid');
-    if (grid && !document.getElementById('placeCounterBar')) {
-      const counterBar = document.createElement('div');
-      counterBar.id = 'placeCounterBar';
-      counterBar.className = 'px-4 max-w-5xl mx-auto mb-3 flex items-center justify-between text-xs text-[#b8b0a2]';
-      counterBar.innerHTML = `<span id="placeCountText" class="text-[#d4af37] font-semibold">📍 ठिकाणे लोड होत आहेत...</span><span id="dbStatusBadge" class="text-[10px] bg-[#1b1915] border border-[#d4af37]/25 px-2.5 py-0.5 rounded-full">Live Sync ✓</span>`;
-      grid.parentNode.insertBefore(counterBar, grid);
-    }
+    function pickState(s) { selState = (selState === s) ? '' : s; selDist = ''; selTaluka = ''; renderBars(); renderPlaces(); }
+    function pickDist(d) { selDist = (selDist === d) ? '' : d; selTaluka = ''; renderBars(); renderPlaces(); }
+    function pickTaluka(t) { selTaluka = (selTaluka === t) ? '' : t; renderBars(); renderPlaces(); }
 
-    // 2. Hook into renderPlaces to automatically update count in selected language
-    const origRenderPlaces = window.renderPlaces;
-    if (typeof origRenderPlaces === 'function') {
-      window.renderPlaces = function() {
-        origRenderPlaces();
-        const countEl = document.getElementById('placeCountText');
-        if (!countEl) return;
-        const cards = document.querySelectorAll('#placesGrid > div');
-        const isEmpty = cards.length === 1 && cards[0].classList.contains('col-span-full');
-        const total = isEmpty ? 0 : cards.length;
-
-        const lang = (typeof currentLang !== 'undefined') ? currentLang : 'mr';
-        if (lang === 'mr') countEl.innerText = `📍 एकूण ${total} ठिकाणे उपलब्ध`;
-        else if (lang === 'hi') countEl.innerText = `📍 कुल ${total} स्थान उपलब्ध`;
-        else countEl.innerText = `📍 ${total} Places Found`;
-      };
-      // Trigger once immediately
-      window.renderPlaces();
-    }
-  })();
-</script>
-<!-- तुकडा ७: Saved/Bookmarks Feature, Smart Category Filter & Back to Top -->
-<script>
-  (function() {
-    let savedIds = JSON.parse(localStorage.getItem('pindrop_saved') || '[]');
-    let activeCat = 'all';
-
-    // 1. Add Category & Saved Quick Filter Pills inside Filter Box
-    const searchInput = document.getElementById('searchInput');
-    if (searchInput && !document.getElementById('catFilterBar')) {
-      const catBar = document.createElement('div');
-      catBar.id = 'catFilterBar';
-      catBar.className = 'flex gap-2 overflow-x-auto pt-1 pb-0.5';
-      const cats = [
-        { id: 'all', label: '✨ सर्व (All)' },
-        { id: 'saved', label: '❤️ Saved' },
-        { id: 'fort', label: '🏰 किल्ले (Forts)' },
-        { id: 'waterfall', label: '🌊 धबधबे (Waterfalls)' },
-        { id: 'temple', label: '🛕 मंदिरे (Temples)' }
-      ];
-      catBar.innerHTML = cats.map(c => `<button type="button" data-cat="${c.id}" onclick="setPinCategory('${c.id}')" class="cat-pill whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold border ${c.id === 'all' ? 'bg-[#d4af37] text-black border-[#d4af37]' : 'bg-[#0e0d0b] text-[#f5f0e6] border-[#d4af37]/25'}">${c.label}</button>`).join('');
-      searchInput.parentNode.parentNode.insertBefore(catBar, searchInput.parentNode);
-    }
-
-    window.setPinCategory = function(cat) {
+    function setPinCategory(cat) {
+      activeCat = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        const isAct = btn.dataset.cat === cat;
+        btn.className = `cat-pill whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold border ${isAct ? 'bg-[#d4af37] text-black border-[#d4af37]' : 'bg-[#0e0d0b] text-[#f5f0e6] border-[#d4a 
+                                                                                                                  function setPinCategory(cat) {
       activeCat = cat;
       document.querySelectorAll('.cat-pill').forEach(btn => {
         const isAct = btn.dataset.cat === cat;
         btn.className = `cat-pill whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold border ${isAct ? 'bg-[#d4af37] text-black border-[#d4af37]' : 'bg-[#0e0d0b] text-[#f5f0e6] border-[#d4af37]/25'}`;
       });
-      if (typeof window.renderPlaces === 'function') window.renderPlaces();
-    };
+      document.getElementById('tripRouteBanner').classList.toggle('hidden', cat !== 'saved');
+      renderPlaces();
+    }
 
-    window.toggleSavePlace = function(e, id) {
+    function resetFilter() {
+      selState = ''; selDist = ''; selTaluka = ''; activeCat = 'all'; userLat = null; userLng = null;
+      document.getElementById('searchInput').value = '';
+      document.getElementById('nearMeBtn').innerText = '📍 Near Me';
+      setPinCategory('all');
+      renderBars(); renderPlaces();
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      ['mr', 'hi', 'en'].forEach(l => {
+        document.getElementById('btn-' + l).className = l === lang
+          ? 'px-2.5 py-1 rounded-full bg-[#d4af37] text-black font-bold'
+          : 'px-2.5 py-1 rounded-full text-[#f5f0e6]';
+      });
+      const t = uiText[lang];
+      document.getElementById('t-heroTitle').innerText = t.heroTitle;
+      document.getElementById('t-heroSub').innerText = t.heroSub;
+      document.getElementById('t-addBtn').innerText = t.addBtn;
+      document.getElementById('t-shareSiteBtn').innerText = t.shareSite;
+      document.getElementById('t-modalAddTitle').innerText = t.addBtn;
+      document.getElementById('lbl-st').innerText = t.lblSt;
+      document.getElementById('lbl-dt').innerText = t.lblDt;
+      document.getElementById('lbl-tl').innerText = t.lblTl;
+      document.getElementById('searchInput').placeholder = t.searchPh;
+      document.getElementById('t-goMap').innerText = t.goMap;
+      document.getElementById('t-waShare').innerText = t.waShare;
+      renderPlaces();
+    }
+
+    function toggleSavePlace(e, id) {
       e.stopPropagation();
-      const strId = String(id);
-      if (savedIds.includes(strId)) {
-        savedIds = savedIds.filter(i => i !== strId);
-      } else {
-        savedIds.push(strId);
-      }
+      const s = String(id);
+      savedIds = savedIds.includes(s) ? savedIds.filter(x => x !== s) : [...savedIds, s];
       localStorage.setItem('pindrop_saved', JSON.stringify(savedIds));
-      if (typeof window.renderPlaces === 'function') window.renderPlaces();
-    };
-
-    // 2. Enhance renderPlaces with Category Filtering & Heart Bookmark Button
-    const prevRender7 = window.renderPlaces;
-    if (typeof prevRender7 === 'function') {
-      window.renderPlaces = function() {
-        prevRender7();
-        const cards = document.querySelectorAll('#placesGrid > div');
-        let visibleCount = 0;
-
-        cards.forEach(card => {
-          if (card.classList.contains('col-span-full')) return;
-          const clickDiv = card.querySelector('div[onclick^="openDetail"]');
-          if (!clickDiv) return;
-          const idMatch = clickDiv.getAttribute('onclick').match(/openDetail\('([^']+)'\)/);
-          const pId = idMatch ? idMatch[1] : '';
-          const textContent = card.innerText.toLowerCase();
-
-          // Category / Saved check
-          let show = true;
-          if (activeCat === 'saved') show = savedIds.includes(pId);
-          else if (activeCat === 'fort') show
-  <!-- तुकडा ८: Complete Maharashtra Districts, Photo Upload Preview, Fullscreen Zoom & Copy GPS -->
-<script>
-  (function() {
-    // 1. Expand indiaData with remaining Maharashtra Districts & Talukas
-    if (typeof indiaData !== 'undefined' && indiaData["Maharashtra"]) {
-      const extraMH = {
-        "Solapur": ["Solapur North", "Solapur South", "Pandharpur", "Akkalkot", "Barshi", "Madha", "Karmala", "Malshiras", "Sangola", "Mangalwedha", "Mohol"],
-        "Sangli": ["Miraj", "Walwa (Islampur)", "Tasgaon", "Khanapur (Vita)", "Atpadi", "Jat", "Kavathemahankal", "Palus", "Kadegaon", "Shirala"],
-        "Latur": ["Latur", "Udgir", "Nilanga", "Ausa", "Ahmedpur", "Chakur", "Renapur", "Deoni", "Shirur Anantpal", "Jalkot"],
-        "Dharashiv": ["Dharashiv", "Tuljapur", "Omerga", "Kalamb", "Paranda", "Bhum", "Lohara", "Washi"],
-        "Parbhani": ["Parbhani", "Jintur", "Gangakhed", "Pathri", "Selu", "Manwath", "Purna", "Palam", "Sonpeth"],
-        "Hingoli": ["Hingoli", "Basmath", "Kalamnuri", "Sengaon", "Aundha Nagnath"],
-        "Jalgaon": ["Jalgaon", "Bhusawal", "Chalisgaon", "Jamner", "Amalner", "Chopda", "Pachora", "Raver", "Yawal", "Muktainagar", "Parola", "Erandol", "Dharangaon", "Bhadgaon", "Bodwad"],
-        "Dhule": ["Dhule", "Sakri", "Shirpur", "Sindkheda"],
-        "Nandurbar": ["Nandurbar", "Shahada", "Taloda", "Akkalkuwa", "Navapur", "Akrani (Dhadgaon)"],
-        "Palghar": ["Palghar", "Vasai", "Dahanu", "Talasari", "Jawhar", "Mokhada", "Vada", "Vikramgad"],
-        "Amravati": ["Amravati", "Chikhaldara", "Achalpur", "Warud", "Morshi", "Daryapur", "Anjangaon Surji", "Chandur Bazar", "Dharni", "Nandgaon Khandeshwar", "Chandur Railway", "Tiwsa", "Dhamangaon Railway", "Bhatkuli"],
-        "Akola": ["Akola", "Balapur", "Patur", "Telhara", "Akot", "Murtizapur", "Barshitakli"],
-        "Washim": ["Washim", "Karanja", "Risod", "Malegaon", "Mangrulpir", "Manora"],
-        "Yavatmal": ["Yavatmal", "Pusad", "Umarkhed", "Wani", "Digras", "Darwha", "Arni", "Ghatanji", "Kelapur (Pandharkawada)", "Ner", "Mahagaon", "Kalamb", "Babhulgaon", "Ralegaon", "Maregaon", "Zari Jamani"],
-        "Wardha": ["Wardha", "Hinganghat", "Arvi", "Deoli", "Seloo", "Samudrapur", "Karanja", "Ashti"],
-        "Bhandara": ["Bhandara", "Tumsar", "Sakoli", "Pauni", "Mohadi", "Lakhani", "Lakhandur"],
-        "Gondia": ["Gondia", "Tirora", "Arjuni Morgaon", "Amgaon", "Goregaon", "Sadak Arjuni", "Deori", "Salekasa"],
-        "Chandrapur": ["Chandrapur", "Ballarpur", "Warora", "Bhadravati", "Chimur", "Brahmapuri", "Nagbhid", "Mul", "Rajura", "Gondpipri", "Sindewahi", "Pombhurna", "Saoli", "Korpana", "Jivati"],
-        "Gadchiroli": ["Gadchiroli", "Aheri", "Armori", "Desaiganj (Wadsa)", "Chamorshi", "Dhanora", "Etapalli", "Sironcha", "Kurkheda", "Korchi", "Mulchera", "Bhamragad"]
-      };
-      Object.assign(indiaData["Maharashtra"], extraMH);
-      if (typeof renderBars === 'function') renderBars();
-      if (typeof initAddDropdowns === 'function') initAddDropdowns();
+      updateRankAndStats();
+      renderPlaces();
     }
 
-    // 2. Live Photo Preview inside Add Place Modal before uploading
-    const pPhoto = document.getElementById('pPhoto');
-    if (pPhoto && !document.getElementById('uploadPreviewBox')) {
-      const prevBox = document.createElement('div');
-      prevBox.id = 'uploadPreviewBox';
-      prevBox.className = 'hidden rounded-xl overflow-hidden border border-[#d4af37]/30 relative';
-      prevBox.innerHTML = `<img id="uploadPreviewImg" class="w-full h-36 object-cover" /><span class="absolute bottom-1.5 right-2 bg-black/75 text-[#d4af37] text-[10px] px-2 py-0.5 rounded">Preview ✓</span>`;
-      pPhoto.parentNode.insertBefore(prevBox, pPhoto.nextSibling);
-
-      pPhoto.addEventListener('change', function() {
-        const file = this.files && this.files[0];
-        if (!file) { prevBox.classList.add('hidden'); return; }
-        const r = new FileReader();
-        r.onload = e => {
-          document.getElementById('uploadPreviewImg').src = e.target.result;
-          prevBox.classList.remove('hidden');
-        };
-        r.readAsDataURL(file);
-      });
-
-      const addForm = document.getElementById('addPlaceForm');
-      if (addForm) addForm.addEventListener('reset', () => prevBox.classList.add('hidden'));
-    }
-
-    // 3. Fullscreen Image Lightbox when clicking photo inside Detail Modal
-    const modalImg = document.getElementById('modalImg');
-    if (modalImg && !document.getElementById('imgZoomOverlay')) {
-      modalImg.style.cursor = 'zoom-in';
-      const zoomDiv = document.createElement('div');
-      zoomDiv.id = 'imgZoomOverlay';
-      zoomDiv.className = 'fixed inset-0 z-[60] hidden bg-black/95 flex items-center justify-center p-2 cursor-zoom-out';
-      zoomDiv.innerHTML = `<img id="zoomedFullImg" class="max-w-full max-h-full rounded-xl object-contain" /><button type="button" class="absolute top-4 right-4 bg-[#d4af37] text-black font-bold px-3 py-1.5 rounded-full text-xs">✕ बंद करा</button>`;
-      zoomDiv.onclick = () => zoomDiv.classList.add('hidden');
-      document.body.appendChild(zoomDiv);
-
-      modalImg.onclick = function() {
-        document.getElementById('zoomedFullImg').src = this.src;
-        zoomDiv.classList.remove('hidden');
-      };
-    }
-
-    // 4. Copy GPS Coordinates Button inside Detail Modal
-    const waShareBtn = document.getElementById('waShareBtn');
-    if (waShareBtn && !document.getElementById('copyGpsBtn')) {
-      const copyBtn = document
-      <!-- तुकडा ९: More Indian States, Surprise Me Button & Weather/Hotels Quick Links -->
-<script>
-  (function() {
-    // 1. Expand indiaData with Major Indian Tourism States
-    if (typeof indiaData !== 'undefined') {
-      const moreStates = {
-        "Rajasthan": {
-          "Jaipur": ["Jaipur", "Amer"],
-          "Udaipur": ["Udaipur", "Girwa"],
-          "Jaisalmer": ["Jaisalmer", "Sam"]
-        },
-        "Kerala": {
-          "Idukki": ["Munnar", "Devikulam"],
-          "Alappuzha": ["Alappuzha (Alleppey)", "Kuttanad"],
-          "Wayanad": ["Vythiri", "Kalpetta"]
-        },
-        "Tamil Nadu": {
-          "Nilgiris": ["Ooty (Udhagamandalam)", "Coonoor"],
-          "Dindigul": ["Kodaikanal"],
-          "Ramanathapuram": ["Rameswaram"]
-        },
-        "Gujarat": {
-          "Kutch": ["Bhuj", "Rann of Kutch (Dhordo)"],
-          "Devbhumi Dwarka": ["Dwarka"],
-          "Narmada": ["Kevadia (Statue of Unity)"]
-        },
-        "Uttar Pradesh": {
-          "Varanasi": ["Varanasi"],
-          "Agra": ["Agra"],
-          "Ayodhya": ["Ayodhya"]
-        },
-        "Madhya Pradesh": {
-          "Ujjain": ["Ujjain"],
-          "Narmadapuram": ["Pachmarhi"]
-        }
-      };
-      Object.assign(indiaData, moreStates);
-      if (typeof renderBars === 'function') renderBars();
-      if (typeof initAddDropdowns === 'function') initAddDropdowns();
-    }
-
-    // 2. Add Iconic Indian Places to allPlaces if not already present
-    if (typeof allPlaces !== 'undefined' && Array.isArray(allPlaces)) {
-      const extraSpots = [
-        { id: 'ext-1', name: { mr: "मुन्नार चहाचे मळे (Munnar)", hi: "मुन्नार चाय के बागान", en: "Munnar Tea Gardens" }, state: "Kerala", district: "Idukki", taluka: "Munnar", desc: { mr: "हिरव्यागार डोंगररांगा आणि धुक्याने वेढलेले निसर्गरम्य हिल स्टेशन.", hi: "हरे-भरे चाय के बागानों और धुंध से घिरा हिल स्टेशन।", en: "Lush green tea plantations and misty hills in Kerala." }, lat: 10.0889, lng: 77.0595, img: "https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=800&q=80" },
-        { id: 'ext-2', name: { mr: "आमेर किल्ला, जयपूर (Amer Fort)", hi: "आमेर का किला, जयपुर", en: "Amer Fort, Jaipur" }, state: "Rajasthan", district: "Jaipur", taluka: "Amer", desc: { mr: "राजस्थानी स्थापत्यकलेचा भव्य नमुना आणि आरसा महाल.", hi: "राजस्थानी वास्तुकला का भव्य नमूना और शीश महल।", en: "Majestic sandstone and marble hill fort in Jaipur." }, lat: 26.9855, lng: 75.8513, img: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80" },
-        { id: 'ext-3', name: { mr: "श्री महाकालेश्वर मंदिर, उज्जैन", hi: "श्री महाकालेश्वर मंदिर, उज्जैन", en: "Mahakaleshwar Jyotirlinga, Ujjain" }, state: "Madhya Pradesh", district: "Ujjain", taluka: "Ujjain", desc: { mr: "बारा ज्योतिर्लिंगांपैकी एक दक्षिणमुखी पवित्र ज्योतिर्लिंग.", hi: "बारह ज्योतिर्लिंगों में से एक पवित्र दक्षिणमुखी ज्योतिर्लिंग।", en: "Sacred Jyotirlinga temple on the banks of Shipra river." }, lat: 23.1828, lng: 75.7682, img: "https://images.unsplash.com/photo-1600100397608-f010f423b971?auto=format&fit=crop&w=800&q=80" }
-      ];
-      extraSpots.forEach(sp => {
-        if (!allPlaces.some(p => p.id === sp.id)) allPlaces.push(sp);
-      });
-      if (typeof renderPlaces === 'function') renderPlaces();
-    }
-
-    // 3. Add 'Surprise Me' (🎲) Random Place Button next to Reset
-    const resetBtn = document.querySelector('button[onclick="resetFilter()"]');
-    if (resetBtn && !document.getElementById('surpriseBtn')) {
-      const rndBtn = document.createElement('button');
-      rndBtn.id = 'surpriseBtn';
-      rndBtn.type = 'button';
-      rndBtn.title = 'Surprise Me';
-      rndBtn.className = 'bg-[#26231e] border border-[#d4af37]/30 text-[#d4af37] text-xs px-2.5 py-2 rounded-xl font-bold active:scale-90 transition';
-      rndBtn.innerText = '🎲';
-      rndBtn.onclick = function() {
-        if (typeof allPlaces !== 'undefined' && allPlaces.length > 0 && typeof openDetail === 'function') {
-          const pick = allPlaces[Math.floor(Math.random() * allPlaces.length)];
-          openDetail(pick.id);
-        }
-      };
-      resetBtn.parentNode.insertBefore(rndBtn, resetBtn.nextSibling);
-    }
-
-    // 4. Add Weather & Nearby Hotels Quick Links inside Detail Modal
-    const copyGpsBtn = document.getElementById('copyGpsBtn') || document.getElementById('waShareBtn');
-    if (copyGpsBtn && !document.getElementById('travelQuickLinks')) {
-      const linksRow = document.createElement('div');
-      linksRow.id = 'travelQuickLinks';
-      linksRow.className = 'grid grid-cols-2 gap-2 mt-2';
-      linksRow.innerHTML = `
-        <a id="placeWeatherLink" href="#" target="_blank" class="text-center bg-[#0e0d
-        <!-- तुकडा १०: Place Likes/Upvotes, Personal Trip Notes & Voice Search -->
-<script>
-  (function() {
-    let likedPlaces = JSON.parse(localStorage.getItem('pindrop_likes') || '{}');
-    let myLikedIds = JSON.parse(localStorage.getItem('pindrop_my_likes') || '[]');
-    let tripNotes = JSON.parse(localStorage.getItem('pindrop_notes') || '{}');
-
-    // 1. Add Voice Search (🎙️) button inside Search Input bar
-    const searchInput = document.getElementById('searchInput');
-    if (searchInput && !document.getElementById('voiceSearchBtn')) {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (SpeechRec) {
-        const micBtn = document.createElement('button');
-        micBtn.id = 'voiceSearchBtn';
-        micBtn.type = 'button';
-        micBtn.title = 'Voice Search';
-        micBtn.className = 'bg-[#26231e] border border-[#d4af37]/30 text-[#d4af37] text-xs px-2.5 py-2 rounded-xl font-bold active:scale-90 transition';
-        micBtn.innerText = '🎙️';
-        micBtn.onclick = function() {
-          const rec = new SpeechRec();
-          const lang = (typeof currentLang !== 'undefined') ? currentLang : 'mr';
-          rec.lang = lang === 'mr' ? 'mr-IN' : (lang === 'hi' ? 'hi-IN' : 'en-IN');
-          micBtn.innerText = '🔴';
-          rec.onresult = function(ev) {
-            searchInput.value = ev.results[0][0].transcript;
-            micBtn.innerText = '🎙️';
-            if (typeof window.renderPlaces === 'function') window.renderPlaces();
-          };
-          rec.onerror = () => { micBtn.innerText = '🎙️'; };
-          rec.onend = () => { micBtn.innerText = '🎙️'; };
-          rec.start();
-        };
-        searchInput.parentNode.insertBefore(micBtn, searchInput.nextSibling);
-      }
-    }
-
-    // 2. Toggle Like / Upvote for a Place
-    window.toggleLikePlace = function(e, id) {
-      if (e) e.stopPropagation();
-      const strId = String(id);
-      const baseCount = likedPlaces[strId] || (12 + (parseInt(strId.replace(/\D/g, '') || '3', 10) % 25));
-      if (myLikedIds.includes(strId)) {
-        myLikedIds = myLikedIds.filter(i => i !== strId);
-        likedPlaces[strId] = Math.max(0, baseCount - 1);
+    function toggleLikePlace(e, id) {
+      e.stopPropagation();
+      const s = String(id);
+      const base = likedPlaces[s] || (12 + (parseInt(s.replace(/\D/g, '') || '3', 10) % 25));
+      if (myLikedIds.includes(s)) {
+        myLikedIds = myLikedIds.filter(x => x !== s);
+        likedPlaces[s] = Math.max(0, base - 1);
       } else {
-        myLikedIds.push(strId);
-        likedPlaces[strId] = baseCount + 1;
+        myLikedIds.push(s);
+        likedPlaces[s] = base + 1;
       }
       localStorage.setItem('pindrop_likes', JSON.stringify(likedPlaces));
       localStorage.setItem('pindrop_my_likes', JSON.stringify(myLikedIds));
-      if (typeof window.renderPlaces === 'function') window.renderPlaces();
-    };
-
-    // 3. Inject Like Counter Badge on Cards
-    const prevRender10 = window.renderPlaces;
-    if (typeof prevRender10 === 'function') {
-      window.renderPlaces = function() {
-        prevRender10();
-        const cards = document.querySelectorAll('#placesGrid > div');
-        cards.forEach(card => {
-          if (card.classList.contains('col-span-full')) return;
-          const clickDiv = card.querySelector('div[onclick^="openDetail"]');
-          const btnRow = card.querySelector('div.px-4.pb-4');
-          if (!clickDiv || !btnRow || btnRow.querySelector('.like-pill-btn')) return;
-
-          const idMatch = clickDiv.getAttribute('onclick').match(/openDetail\('([^']+)'\)/);
-          const pId = idMatch ? idMatch[1] : '';
-          const count = likedPlaces[pId] || (12 + (parseInt(pId.replace(/\D/g, '') || '3', 10) % 25));
-          const isLiked = myLikedIds.includes(pId);
-
-          const likeBtn = document.createElement('button');
-          likeBtn.type = 'button';
-          likeBtn.className = `like-pill-btn px-2.5 py-2 rounded-xl text-xs font-bold border transition active:scale-90 ${isLiked ? 'bg-[#d4af37]/20 border-[#d4af37] text-[#d4af37]' : 'bg-[#26231e] border-[#d4af37]/20 text-[#b8b0a2]'}`;
-          likeBtn.innerText = `👍 ${count}`;
-          likeBtn.onclick = ev => window.toggleLikePlace(ev, pId);
-          btnRow.insertBefore(likeBtn, btnRow.firstChild);
-        });
-      };
-      window.renderPlaces();
+      updateRankAndStats();
+      renderPlaces();
     }
 
-    // 4. Add Personal Trip Note Box inside Detail Modal
-    const modalDesc = document.getElementById('modalDesc');
-    if (modalDesc && !document.getElementById('personalNoteBox')) {
-      const noteWrap = document.createElement('div');
-      noteWrap.id = 'personalNoteBox';
-      noteWrap.className = 'mb-4 bg-[#0e0d0b] border border-[#d4af37]/25 rounded-xl p-2.5';
-      noteWrap.innerHTML = `
-        <div class="flex items-center justify-between mb-1">
-          <span class="text-[11px] font-semibold text-[#d4af37]">📝 माझी प्रवास नोंद (Personal Note)</span>
-          <span id="noteSavedTag" class="text-[10px] text-green-400 hidden">सेव्ह झाले ✓</span>
-        </div>
-        <textarea id="placeNoteInput" rows="2" placeholder="या ठिकाणाबद्दल तुमची वैयक्तिक टीप किंवा प्लॅन लिहा..." class="w-full bg-transparent text-xs text-[#f5f0e6] focus:outline-none resize-none"></textarea>
-      `;
-      modalDesc.parentNode.insertBefore(noteWrap, modalDesc.nextSibling);
-
-      let activeDetailId = '';
-      const prevOpen10 = window.openDetail;
-      if (typeof prevOpen10 === 'function') {
-        window.openDetail = function(id) {
-          activeDetailId = String(id);
-          prevOpen10(id);
-          const noteInput = document.getElementById('placeNoteInput');
-          if (noteInput) noteInput.value = tripNotes[activeDetailId] || '';
-        };
-      }
-
-      document.getElementById('placeNoteInput').addEventListener('input', function() {
-        if (!activeDetailId) return;
-        tripNotes[activeDetailId] = this.value;
-        localStorage.setItem('pindrop_notes', JSON.stringify(tripNotes));
-        const tag = document.getElementById('noteSavedTag');
-        tag.classList.remove('hidden');
-        clearTimeout(tag._t);
-        tag._t = setTimeout(() => tag.classList.add('hidden'), 1500);
+    function renderPlaces() {
+      const rawQ = document.getElementById('searchInput').value.trim(), q = rawQ.toLowerCase();
+      const filtered = allPlaces.filter(p => {
+        const allNames = `${p.name.mr} ${p.name.hi} ${p.name.en} ${p.state} ${p.district} ${p.taluka} ${p.desc.mr}`.toLowerCase();
+        if (q && !allNames.includes(q)) return false;
+        if (selState && p.state !== selState) return false;
+        if (selDist && p.district !== selDist) return false;
+        if (selTaluka && p.taluka !== selTaluka) return false;
+        if (activeCat === 'saved') return savedIds.includes(String(p.id));
+        if (activeCat === 'fort') return /किल्ला|किल्ले|fort|raigad|daulatabad|amer/.test(allNames);
+        if (activeCat === 'waterfall') return /धबधबा|waterfall|kapildhara/.test(allNames);
+        if (activeCat === 'temple') return /मंदिर|ज्योतिर्लिंग|लेणी|temple|balaji|caves|vaijnath|mahakaleshwar/.test(allNames);
+        return true;
       });
-    }
-  })();
-</script>
-<!-- तुकडा ११: Secret Admin Delete Mode, PWA App Manifest & One-Tap Trip Card Copy -->
-<script>
-  (function() {
-    // 1. Dynamic PWA Manifest for Android 'Add to Home Screen' App Experience
-    try {
-      const manifest = {
-        name: "PinDrop India",
-        short_name: "PinDrop",
-        start_url: "https://sarthakkrushnajoshi-cyber.github.io/Pindrop-india/",
-        display: "standalone",
-        background_color: "#0e0d0b",
-        theme_color: "#d4af37",
-        icons: [{
-          src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230e0d0b'/><text y='.9em' font-size='75' x='12'>📍</text></svg>",
-          sizes: "192x192",
-          type: "image/svg+xml"
-        }]
-      };
-      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-      const link = document.createElement('link');
-      link.rel = 'manifest';
-      link.href = URL.createObjectURL(blob);
-      document.head.appendChild(link);
-    } catch (e) {}
 
-    // 2. Secret Admin Mode (Tap '© 2026 PinDrop India' 5 times to unlock DB Delete)
-    let isAdmin = sessionStorage.getItem('pindrop_admin') === '1';
-    let tapCount = 0, tapTimer = null;
-    const footerCopy = Array.from(document.querySelectorAll('footer p')).pop();
-    if (footerCopy) {
-      footerCopy.style.cursor = 'pointer';
-      footerCopy.addEventListener('click', function() {
-        tapCount++;
-        clearTimeout(tapTimer);
-        tapTimer = setTimeout(() => { tapCount = 0; }, 1500);
-        if (tapCount >= 5) {
-          tapCount = 0;
-          if (isAdmin) {
-            isAdmin = false;
-            sessionStorage.removeItem('pindrop_admin');
-            alert('Admin Mode बंद केले.');
-            if (typeof window.renderPlaces === 'function') window.renderPlaces();
-          } else {
-            const pass = prompt('SXIII Admin Password टाका:');
-            if (pass === 'sxiii2026') {
-              isAdmin = true;
-              sessionStorage.setItem('pindrop_admin', '1');
-              alert('Admin Mode सुरू झाले! आता डेटाबेस ठिकाणांवर Delete बटण दिसेल.');
-              if (typeof window.renderPlaces === 'function') window.renderPlaces();
-            } else if (pass !== null) {
-              alert('चुकीचा पासवर्ड!');
-            }
-          }
-        }
-      });
-    }
+      const countEl = document.getElementById('placeCountText');
+      if (currentLang === 'mr') countEl.innerText = `📍 एकूण ${filtered.length} ठिकाणे उपलब्ध`;
+      else if (currentLang === 'hi') countEl.innerText = `📍 कुल ${filtered.length} स्थान उपलब्ध`;
+      else countEl.innerText = `📍 ${filtered.length} Places Found`;
 
-    window.deleteDbPlace = async function(e, rawId) {
-      e.stopPropagation();
-      if (!confirm('हे ठिकाण कायमचे डिलीट करायचे का?')) return;
-      const numericId = String(rawId).replace('db-', '');
-      if (typeof sb !== 'undefined' && sb) {
-        const { error } = await sb.from('places').delete().eq('id', numericId);
-        if (error) return alert('Error: ' + error.message);
-        alert('ठिकाण डिलीट केले!');
-        if (typeof loadPlacesFromDB === 'function') loadPlacesFromDB();
-      }
-    };
-
-    // 3. Inject Delete Button on DB Places when Admin Mode is active
-    const prevRender11 = window.renderPlaces;
-    if (typeof prevRender11 === 'function') {
-      window.renderPlaces = function() {
-        prevRender11();
-        if (!isAdmin) return;
-        document.querySelectorAll('#placesGrid > div').forEach(card => {
-          if (card.classList.contains('col-span-full')) return;
-          const clickDiv = card.querySelector('div[onclick^="openDetail"]');
-          if (!clickDiv || clickDiv.querySelector('.admin-del-btn')) return;
-          const m = clickDiv.getAttribute('onclick').match(/openDetail\('(db-[^']+)'\)/);
-          if (m) {
-            clickDiv.style.position = 'relative';
-            const delBtn = document.createElement('button');
-            delBtn.type = 'button';
-            delBtn.className = 'admin-del-btn absolute top-2.5 left-2.5 bg-red-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow';
-            delBtn.innerText = '🗑️ Delete';
-            delBtn.onclick = ev => window.deleteDbPlace(ev, m[1]);
-            clickDiv.appendChild(delBtn);
-          }
-        });
-      };
-      if (isAdmin) window.renderPlaces();
-    }
-
-    // 4. One-Tap Full Trip Info Copy Button in Detail Modal
-    const travelLinks = document.getElementById('travelQuickLinks') || document.getElementById('waShareBtn');
-    if (travelLinks && !document.getElementById('copyTripCardBtn')) {
-      const tripCopyBtn = document.createElement('button');
-      tripCopyBtn.id = 'copyTripCardBtn';
-      tripCopyBtn.type = 'button';
-      tripCopyBtn.className = 'block w-full text-center bg-[#1b1915] border border-[#d4af37]/30 text-[#f5f0e6] text-xs font-semibold py-2 rounded-xl mt-2 active:scale-95 transition';
-      tripCopyBtn.innerText = '📄 संपूर्ण माहिती कॉपी करा (Caption / Story)';
-      travelLinks.parentNode.insertBefore(tripCopyBtn, travelLinks.nextSibling);
-
-      tripCopyBtn.onclick = function() {
-        const title = document.getElementById('modalTitle').innerText;
-        const meta = document.getElementById('modalMeta').innerText;
-        const desc = document.getElementById('modalDesc').innerText;
-        const mapUrl = document.getElementById('modalMapBtn').href;
-        const fullText = `📍 ${title}\n📌 ${meta}\n✨ ${desc}\n🧭 Google Maps: ${mapUrl}\n🌐 PinDrop India: https://sarthakkrushnajoshi-cyber.github.io/Pindrop-india/`;
-        navigator.clipboard.writeText(fullText).then(() => {
-          tripCopyBtn.innerText = '✓ संपूर्ण माहिती कॉपी झाली!';
-          setTimeout(() => { tripCopyBtn.innerText = '📄 संपूर्ण माहिती कॉपी करा (Caption / Story)'; }, 2500);
-        });
-      };
-    }
-  })();
-</script>
-<!-- तुकडा १२: Live Community Stats Bar, Offline Detector & Audio Guide (Listen) -->
-<script>
-  (function() {
-    // 1. Live Community Stats Ribbon below Header
-    const header = document.querySelector('header');
-    if (header && !document.getElementById('communityStatsBar')) {
-      const statsDiv = document.createElement('div');
-      statsDiv.id = 'communityStatsBar';
-      statsDiv.className = 'px-4 max-w-2xl mx-auto mb-5';
-      statsDiv.innerHTML = `
-        <div class="bg-[#171512]/90 border border-[#d4af37]/25 rounded-2xl py-2.5 px-4 grid grid-cols-3 text-center divide-x divide-[#d4af37]/20">
-          <div>
-            <p class="font-display text-sm font-extrabold text-[#d4af37]" id="statStatesCount">14+</p>
-            <p class="text-[10px] text-[#b8b0a2]">राज्ये (States)</p>
-          </div>
-          <div>
-            <p class="font-display text-sm font-extrabold text-[#d4af37]">36+</p>
-            <p class="text-[10px] text-[#b8b0a2]">जिल्हे (Districts)</p>
-          </div>
-          <div>
-            <p class="font-display text-sm font-extrabold text-[#d4af37]" id="statPlacesTotal">6+</p>
-            <p class="text-[10px] text-[#b8b0a2]">रत्ने (Places)</p>
-          </div>
-        </div>
-      `;
-      header.parentNode.insertBefore(statsDiv, header.nextSibling);
-
-      const updateStats = () => {
-        if (typeof indiaData !== 'undefined') {
-          document.getElementById('statStatesCount').innerText = Object.keys(indiaData).length;
-        }
-        if (typeof allPlaces !== 'undefined') {
-          document.getElementById('statPlacesTotal').innerText = allPlaces.length;
-        }
-      };
-      updateStats();
-      setInterval(updateStats, 3000);
-    }
-
-    // 2. Offline / Online Network Status Banner
-    if (!document.getElementById('netStatusBanner')) {
-      const netBar = document.createElement('div');
-      netBar.id = 'netStatusBanner';
-      netBar.className = 'hidden fixed top-14 left-1/2 -translate-x-1/2 z-50 bg-red-900/95 border border-red-400/50 text-white text-[11px] font-semibold px-4 py-1.5 rounded-full shadow-lg whitespace-nowrap';
-      netBar.innerText = '📡 इंटरनेट बंद आहे (Offline Mode)';
-      document.body.appendChild(netBar);
-
-      window.addEventListener('offline', () => netBar.classList.remove('hidden'));
-      window.addEventListener('online', () => netBar.classList.add('hidden'));
-    }
-
-    // 3. Audio Guide (🔊 Listen) Button inside Detail Modal
-    const modalDesc = document.getElementById('modalDesc');
-    if (modalDesc && 'speechSynthesis' in window && !document.getElementById('listenDescBtn')) {
-      const listenBtn = document.createElement('button');
-      listenBtn.id = 'listenDescBtn';
-      listenBtn.type = 'button';
-      listenBtn.className = 'inline-flex items-center gap-1.5 bg-[#26231e] border border-[#d4af37]/35 text-[#d4af37] text-[11px] font-semibold px-3 py-1.5 rounded-full mb-3 active:scale-95 transition';
-      listenBtn.innerText = '🔊 माहिती ऐका (Audio Guide)';
-      modalDesc.parentNode.insertBefore(listenBtn, modalDesc);
-
-      listenBtn.onclick = function() {
-        if (window.speechSynthesis.speaking) {
-          window.speechSynthesis.cancel();
-          listenBtn.innerText = '🔊 माहिती ऐका (Audio Guide)';
-          return;
-        }
-        const title = document.getElementById('modalTitle').innerText;
-        const meta = document.getElementById('modalMeta').innerText;
-        const desc = modalDesc.innerText;
-        const utter = new SpeechSynthesisUtterance(`${title}. ${meta}. ${desc}`);
-        const lang = (typeof currentLang !== 'undefined') ? currentLang : 'mr';
-        utter.lang = lang === 'mr' ? 'mr-IN' : (lang === 'hi' ? 'hi-IN' : 'en-IN');
-        utter.onend = () => { listenBtn.innerText = '🔊 माहिती ऐका (Audio Guide)'; };
-        utter.onerror = () => { listenBtn.innerText = '🔊 माहिती ऐका (Audio Guide)'; };
-        listenBtn.innerText = '⏹️ थांबवा (Stop)';
-        window.speechSynthesis.speak(utter);
-      };
-
-      const origClose12 = window.closeModal;
-      if (typeof origClose12 === 'function') {
-        window.closeModal = function(id) {
-          if (id === 'detailModal') {
-            window.speechSynthesis.cancel();
-            listenBtn.innerText = '🔊 माहिती ऐका (Audio Guide)';
-          }
-          origClose12(id);
-        };
-      }
-    }
-  })();
-</script>
-<!-- तुकडा १३: Multi-Stop Road Trip Route, Travel Cost Estimator & Live Compass -->
-<script>
-  (function() {
-    // 1. Multi-Stop Road Trip Route Button when 'Saved' filter is selected
-    const catBar = document.getElementById('catFilterBar');
-    if (catBar && !document.getElementById('tripRouteBanner')) {
-      const tripBar = document.createElement('div');
-      tripBar.id = 'tripRouteBanner';
-      tripBar.className = 'hidden px-4 max-w-5xl mx-auto mb-4';
-      tripBar.innerHTML = `
-        <div class="bg-gradient-to-r from-[#1b1915] to-[#262117] border border-[#d4af37]/40 rounded-2xl p-3.5 flex items-center justify-between gap-3">
-          <div>
-            <p class="text-xs font-bold text-[#d4af37]">🛣️ तुमचा सेव्ह केलेला रोड-ट्रिप प्लॅन</p>
-            <p class="text-[11px] text-[#b8b0a2]">सर्व सेव्ह केलेल्या ठिकाणांचा एकत्र नकाशा पहा</p>
-          </div>
-          <button type="button" id="buildTripRouteBtn" class="bg-[#d4af37] text-black font-bold text-xs px-3.5 py-2 rounded-xl whitespace-nowrap active:scale-95 transition">🗺️ ट्रिप रूट उघडा</button>
-        </div>
-      `;
       const grid = document.getElementById('placesGrid');
-      if (grid) grid.parentNode.insertBefore(tripBar, grid);
-
-      document.getElementById('buildTripRouteBtn').onclick = function() {
-        const saved = JSON.parse(localStorage.getItem('pindrop_saved') || '[]');
-        if (typeof allPlaces === 'undefined' || saved.length < 2) {
-          return alert('रोड-ट्रिप रूट बनवण्यासाठी किमान २ ठिकाणे ❤️ Save करा!');
-        }
-        const selectedSpots = allPlaces.filter(p => saved.includes(String(p.id)));
-        const waypoints = selectedSpots.map(p => `${p.lat},${p.lng}`).join('/');
-        window.open(`https://www.google.com/maps/dir/${waypoints}`, '_blank');
-      };
-
-      const origSetCat = window.setPinCategory;
-      if (typeof origSetCat === 'function') {
-        window.setPinCategory = function(cat) {
-          origSetCat(cat);
-          tripBar.classList.toggle('hidden', cat !== 'saved');
-        };
-      }
-    }
-
-    // 2. Travel Fuel Cost Estimator & Live Compass inside Detail Modal
-    const modalMeta = document.getElementById('modalMeta');
-    if (modalMeta && !document.getElementById('smartTravelWidgets')) {
-      const widgetBox = document.createElement('div');
-      widgetBox.id = 'smartTravelWidgets';
-      widgetBox.className = 'grid grid-cols-2 gap-2 mb-3';
-      widgetBox.innerHTML = `
-        <div class="bg-[#0e0d0b] border border-[#d4af37]/25 rounded-xl p-2.5 text-center">
-          <p class="text-[10px] text-[#b8b0a2]">⛽ अंदाजे बाईक खर्च (येऊन-जाऊन)</p>
-          <p class="text-xs font-bold text-[#d4af37] mt-0.5" id="estFuelCost">Near Me सुरू करा</p>
-        </div>
-        <div class="bg-[#0e0d0b] border border-[#d4af37]/25 rounded-xl p-2.5 text-center">
-          <p class="text-[10px] text-[#b8b0a2]">🧭 लाइव्ह दिशा (Compass)</p>
-          <p class="text-xs font-bold text-[#f5f0e6] mt-0.5" id="liveCompassVal">उत्तर (N) • 0°</p>
-        </div>
-      `;
-      modalMeta.parentNode.insertBefore(widgetBox, modalMeta.nextSibling);
-
-      // Update Fuel Cost when opening Detail Modal
-      const origOpen13 = window.openDetail;
-      if (typeof origOpen13 === 'function') {
-        window.openDetail = function(id) {
-          origOpen13(id);
-          const costEl = document.getElementById('estFuelCost');
-          const p = (typeof allPlaces !== 'undefined') ? allPlaces.find(i => String(i.id) === String(id)) : null;
-          if (p && typeof userLat !== 'undefined' && userLat !== null && userLng !== null) {
-            const R = 6371, dLat = (p.lat - userLat) * Math.PI / 180, dLon = (p.lng - userLng) * Math.PI / 180;
-            const a = Math.sin(dLat / 2) ** 2 + Math.cos(userLat * Math.PI / 180) * Math.cos(p.lat * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
-            const km = Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
-            const roundTripCost = Math.max(20, Math.round((km * 2 / 45) * 105));
-            costEl.innerText = `${km} km • ~₹${roundTripCost}`;
-          } else {
-            costEl.innerText = 'Near Me दाबा';
-          }
-        };
+      if (filtered.length === 0) {
+        const areaName = [selTaluka, selDist, selState, rawQ].filter(Boolean).join(', ') || 'India';
+        grid.innerHTML = `<div class="col-span-full bg-[#171512] border border-[#d4af37]/30 rounded-2xl p-6 text-center max-w-md mx-auto"><p class="text-2xl mb-2">📍</p><h3 class="font-royal text-xl text-[#d4af37] mb-1">${areaName}</h3><p class="text-xs text-[#b8b0a2] mb-4">या भागातील ठिकाणे थेट Google Maps वर पहा किंवा फोटो जोडा!</p><div class="flex flex-col sm:flex-row gap-2 justify-center"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(areaName + ' tourist places')}" target="_blank" class="bg-[#d4af37] text-black text-xs font-bold px-4 py-2.5 rounded-xl">🧭 Google Maps वर पहा</a><button type="button" onclick="openAddModalSmart()" class="bg-[#26231e] text-[#f5f0e6] text-xs font-semibold px-4 py-2.5 rounded-xl">+ फोटो जोडा</button></div></div>`;
+        return;
       }
 
-      // Live Device Orientation Compass
-      window.addEventListener('deviceorientation', function(ev) {
-        const compEl = document.getElementById('liveCompassVal');
-        if (!compEl || ev.alpha === null) return;
-        const deg = Math.round(360 - ev.alpha);
-        const dirs = ['उत्तर (N)', 'ईशान्य (NE)', 'पूर्व (E)', 'आग्नेय (SE)', 'दक्षिण (S)', 'नैऋत्य (SW)', 'पश्चिम (W)', 'वायव्य (NW)'];
-        const dirName = dirs[Math.round(deg / 45) % 8];
-        compEl.innerText = `${dirName} • ${deg}°`;
-      });
-    }
-  })();
-</script>
-<!-- तुकडा १४: Instagram Story Card Generator, Explorer Badges & Smart Packing Checklist -->
-<script>
-  (function() {
-    // 1. Explorer Level / Gamification Badge in Header
-    const navBar = document.querySelector('nav');
-    if (navBar && !document.getElementById('explorerBadgeBar')) {
-      const badgeWrap = document.createElement('div');
-      badgeWrap.id = 'explorerBadgeBar';
-      badgeWrap.className = 'bg-[#171512] border-b border-[#d4af37]/20 px-4 py-1.5 flex items-center justify-between text-[11px]';
-      badgeWrap.innerHTML = `
-        <span class="text-[#b8b0a2]">Rank: <strong id="userRankTitle" class="text-[#d4af37]">🧭 Rookie Explorer</strong></span>
-        <span class="text-[#b8b0a2]" id="userPointsText">0 XP</span>
-      `;
-      navBar.parentNode.insertBefore(badgeWrap, navBar.nextSibling);
+      grid.innerHTML = filtered.map(p => {
+        const sId = String(p.id);
+        const title = p.name[currentLang] || p.name.en;
+        const desc = p.desc[currentLang] || p.desc.en;
+        const loc = [p.taluka, p.district, p.state].filter(Boolean).join(', ');
+        const distBadge = (userLat !== null && userLng !== null) ? `<span class="bg-[#d4af37]/20 text-[#d4af37] px-2 py-0.5 rounded-md text-[10px] font-bold">${calcDistanceKm(userLat, userLng, p.lat, p.lng)} km</span>` : '';
+        const isSaved = savedIds.includes(sId);
+        const isLiked = myLikedIds.includes(sId);
+        const likeCnt = likedPlaces[sId] || (12 + (parseInt(sId.replace(/\D/g, '') || '3', 10) % 25));
+        const delBtn = (isAdmin && sId.startsWith('db-')) ? `<button type="button" onclick="deleteDbPlace(event, '${sId}')" class="absolute top-2.5 left-2.5 bg-red-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow">🗑️ Delete</button>` : '';
 
-      function updateExplorerRank() {
-        const saved = JSON.parse(localStorage.getItem('pindrop_saved') || '[]').length;
-        const likes = JSON.parse(localStorage.getItem('pindrop_my_likes') || '[]').length;
-        const notes = Object.keys(JSON.parse(localStorage.getItem('pindrop_notes') || '{}')).length;
-        const xp = (saved * 20) + (likes * 10) + (notes * 15);
-        let rank = '🧭 Rookie Explorer';
-        if (xp >= 200) rank = '👑 Bharat Legend';
-        else if (xp >= 100) rank = '🏔️ Pro Adventurer';
-        else if (xp >= 40) rank = '🎒 Trailblazer';
-        document.getElementById('userRankTitle').innerText = rank;
-        document.getElementById('userPointsText').innerText = `${xp} XP`;
-      }
-      updateExplorerRank();
-      setInterval(updateExplorerRank, 2500);
+        return `<div class="bg-[#171512] border border-[#d4af37]/20 rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div onclick="openDetail('${sId}')" class="cursor-pointer relative">
+            ${delBtn}
+            <button type="button" onclick="toggleSavePlace(event, '${sId}')" class="absolute top-2.5 right-2.5 bg-black/70 backdrop-blur border border-[#d4af37]/40 w-8 h-8 rounded-full flex items-center justify-center text-sm">${isSaved ? '❤️' : '🤍'}</button>
+            <img src="${p.img}" alt="${title}" loading="lazy" class="w-full h-48 object-cover" />
+            <div class="p-4">
+              <div class="flex items-center justify-between gap-2 mb-1"><p class="text-[11px] text-[#d4af37] truncate">${loc}</p>${distBadge}</div>
+              <h3 class="font-royal text-xl mb-1">${title}</h3>
+              <p class="text-xs text-[#b8b0a2] line-clamp-2">${desc}</p>
+            </div>
+          </div>
+          <div class="px-4 pb-4 flex gap-2">
+            <button type="button" onclick="toggleLikePlace(event, '${sId}')" class="px-2.5 py-2 rounded-xl text-xs font-bold border ${isLiked ? 'bg-[#d4af37]/20 border-[#d4af37] text-[#d4af37]' : 'bg-[#26231e] border-[#d4af37]/20 text-[#b8b0a2]'}">👍 ${likeCnt}</button>
+            <button type="button" onclick="openDetail('${sId}')" class="flex-1 bg-[#26231e] text-xs font-semibold py-2 rounded-xl">${uiText[currentLang].cardBtn}</button>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}" target="_blank" class="bg-[#d4af37] text-black text-xs font-bold px-3 py-2 rounded-xl">🧭 Maps</a>
+          </div>
+        </div>`;
+      }).join('');
     }
 
-    // 2. Aesthetic Instagram Story Postcard Generator inside Detail Modal
-    const tripCopyBtn = document.getElementById('copyTripCardBtn') || document.getElementById('waShareBtn');
-    if (tripCopyBtn && !document.getElementById('instaCardBtn')) {
-      const cardBtn = document.createElement('button');
-      cardBtn.id = 'instaCardBtn';
-      cardBtn.type = 'button';
-      cardBtn.className = 'block w-full text-center bg-gradient-to-r from-[#d4af37] via-[#f3d06b] to-[#d4af37] text-black font-extrabold py-2.5 rounded-xl text-xs mt-2 shadow active:scale-95 transition';
-      cardBtn.innerText = '📸 Instagram Story Card डाउनलोड करा';
-      tripCopyBtn.parentNode.insertBefore(cardBtn, tripCopyBtn.nextSibling);
+    function openDetail(id) {
+      const p = allPlaces.find(i => String(i.id) === String(id));
+      if (!p) return;
+      activeDetailId = String(id);
+      const title = p.name[currentLang] || p.name.en;
+      const meta = [p.taluka, p.district, p.state].filter(Boolean).join(' • ');
+      document.getElementById('modalImg').src = p.img;
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalMeta').innerText = meta;
+      document.getElementById('modalDesc').innerText = p.desc[currentLang] || p.desc.en;
+      document.getElementById('modalMapBtn').href = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
 
-      cardBtn.onclick = function() {
-        const title = document.getElementById('modalTitle').innerText;
-        const meta = document.getElementById('modalMeta').innerText;
-        const imgEl = document.getElementById('modalImg');
-        cardBtn.innerText = '⏳ Story Card तयार होत आहे...';
+      const msg = `📍 *${title}* (${meta})\nभारतातील अशीच खास आणि लपलेली ठिकाणे पहा PinDrop वर:\n${SITE_URL}`;
+      document.getElementById('waShareBtn').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+      document.getElementById('placeWeatherLink').href = `https://www.google.com/search?q=${encodeURIComponent(title + ' weather')}`;
+      document.getElementById('placeHotelLink').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('hotels near ' + title)}`;
+      document.getElementById('placeFoodLink').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('restaurants near ' + title)}`;
+      document.getElementById('placeFuelLink').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('petrol pump near ' + title)}`;
 
-        const tempImg = new Image();
-        tempImg.crossOrigin = 'anonymous';
-        tempImg.onload = function() {
-          const canvas = document.createElement('canvas');
-          canvas.width = 1080;
-          canvas.height = 1920;
-          const ctx = canvas.getContext('2d');
+      const costEl = document.getElementById('estFuelCost');
+      if (userLat !== null && userLng !== null) {
+        const km = calcDistanceKm(userLat, userLng, p.lat, p.lng);
+        costEl.innerText = `${km} km • ~₹${Math.max(20, Math.round((km * 2 / 45) * 105))}`;
+      } else costEl.innerText = 'Near Me दाबा';
 
-          // Dark Luxury Background
-          ctx.fillStyle = '#0e0d0b';
-          ctx.fillRect(0, 0, 1080, 1920);
-
-          // Gold Border Frame
-          ctx.strokeStyle = '#d4af37';
-          ctx.lineWidth = 8;
-          ctx.strokeRect(45, 45, 990, 1830);
-
-          // Top Brand Header
-          ctx.fillStyle = '#d4af37';
-          ctx.font = 'bold 42px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText('📍 PINDROP INDIA', 540, 145);
-          ctx.fillStyle = '#b8b0a2';
-          ctx.font = '24px sans-serif';
-          ctx.fillText('DISCOVER HIDDEN GEMS', 540, 190);
-
-          // Draw Place Photo
-          const imgY = 250, imgH = 980;
-          ctx.drawImage(tempImg, 85, imgY, 910, imgH);
-          ctx.strokeStyle = '#d4af37';
-          ctx.lineWidth = 4;
-          ctx.strokeRect(85, imgY, 910, imgH);
-
-          // Title & Location Text
-          ctx.fillStyle = '#f5f0e6';
-          ctx.font = 'bold 58px serif';
-          ctx.fillText(title.slice(0, 28), 540, 1340);
-
-          ctx.fillStyle = '#d4af37';
-          ctx.font = 'bold 34px sans-serif';
-          ctx.fillText(meta.slice(0, 42), 540, 1410);
-
-          // Footer Credit
-          ctx.fillStyle = '#7a7469';
-          ctx.font = '26px sans-serif';
-          ctx.fillText('Explore on PinDrop • Created by Sarthak Joshi (SXIII STUDIOS)', 540, 1810);
-
-          const link = document.createElement('a');
-          link.download = `PinDrop-${title.replace(/\s+/g, '_')}.png`;
-          link.href = canvas.toDataURL('image/png');
-          link.click();
-          cardBtn.innerText = '✓ Story Card डाउनलोड झाले!';
-          setTimeout(() => { cardBtn.innerText = '📸 Instagram Story Card डाउनलोड करा'; }, 2500);
-        };
-        tempImg.onerror = function() {
-          alert('या फोटोसाठी Story Card तयार करता आले नाही (CORS restriction). स्वतः अपलोड केलेल्या फोटोंवर हे उत्तम चालते!');
-          cardBtn.innerText = '📸 Instagram Story Card डाउनलोड करा';
-        };
-        tempImg.src = imgEl.src;
-      };
+      const g = photoGuides[activeDetailId] || defaultGuide;
+      document.getElementById('pgAngle').innerText = g.angle;
+      document.getElementById('pgTime').innerText = g.time;
+      document.getElementById('pgInfo').innerText = g.info;
+      document.getElementById('placeNoteInput').value = tripNotes[activeDetailId] || '';
+      renderPackPills();
+      openModal('detailModal');
     }
 
-    // 3. Interactive Smart Packing Checklist inside Detail Modal
-    const noteBox = document.getElementById('personalNoteBox') || document.getElementById('modalDesc');
-    if (noteBox && !document.getElementById('packingChecklistBox')) {
-      const packItems = ['🔋 Powerbank', '💧 पाण्याची बाटली', '🧥 रेनकोट / जॅकेट', '🩹 First Aid', '🪪 ID Card'];
-      let checkedList = JSON.parse(localStorage.getItem('pindrop_packing') || '[]');
-
-      const packDiv = document.createElement('div');
-      packDiv.id = 'packingChecklistBox';
-      packDiv.className = 'mb-4 bg-[#0e0d0b] border border-[#d4af37]/20 rounded-xl p-2.5';
-      packDiv.innerHTML = `
-        <p class="text-[11px] font-semibold text-[#d4af37] mb-2">🎒 प्रवास पॅकिंग चेकलिस्ट (Tap to Tick)</p>
-        <div id="packPills" class="flex flex-wrap gap-1.5"></div>
-      `;
-      noteBox.parentNode.insertBefore(packDiv, noteBox.nextSibling);
-
-      function renderPackPills() {
-        const wrap = document.getElementById('packPills');
-        wrap.innerHTML = packItems.map(item => {
-          const done = checkedList.includes(item);
-          return `<button type="button" data-item="${item}" class="pack-item-btn text-[11px] px-2.5 py-1 rounded-lg border transition ${done ? 'bg-[#d4af37]/25 border-[#d4af37] text-[#d4af37] line-through' : 'bg-[#171512] border-[#d4af37]/20 text-[#b8b0a2]'}">${done ? '✓ ' : ''}${item}</button>`;
-        }).join('');
-        wrap.querySelectorAll('.pack-item-btn').forEach(btn => {
-          btn.onclick = function() {
-            const it = this.dataset.item;
-            checkedList = checkedList.includes(it) ? checkedList.filter(x => x !== it) : [...checkedList, it];
-            localStorage.setItem('pindrop_packing', JSON.stringify(checkedList));
-            renderPackPills();
-          };
-        });
-      }
+    function renderPackPills() {
+      const items = ['🔋 Powerbank', '💧 पाण्याची बाटली', '🧥 रेनकोट / जॅकेट', '🩹 First Aid', '🪪 ID Card'];
+      document.getElementById('packPills').innerHTML = items.map(it => {
+        const done = checkedList.includes(it);
+        return `<button type="button" onclick="togglePackItem('${it}')" class="text-[11px] px-2.5 py-1 rounded-lg border ${done ? 'bg-[#d4af37]/25 border-[#d4af37] text-[#d4af37] line-through' : 'bg-[#171512] border-[#d4af37]/20 text-[#b8b0a2]'}">${done ? '✓ ' : ''}${it}</button>`;
+      }).join('');
+    }
+    function togglePackItem(it) {
+      checkedList = checkedList.includes(it) ? checkedList.filter(x => x !== it) : [...checkedList, it];
+      localStorage.setItem('pindrop_packing', JSON.stringify(checkedList));
       renderPackPills();
     }
-  })();
-</script>
-<!-- तुकडा १५: Photography Guide (Angles & Best Time) & Heritage Info -->
-<script>
-  (function() {
-    // 1. Curated Photography & Heritage Guide Database for Places
-    const photoGuides = {
-      '1': {
-        angle: 'कॅमेरा ०.५x (Wide Angle) वर ठेवून कैलास मंदिराच्या वरच्या गॅलरीतून किंवा मुख्य प्रवेशद्वाराच्या खालून वरच्या दिशेने (Low Angle) फोटो घ्या, ज्यामुळे संपूर्ण अखंड दगडातील शिखर एका फ्रेममध्ये येईल.',
-        time: 'सकाळी ८ ते १० किंवा दुपारी ४ ते ५:३० (Golden Hour मध्ये दगडांवर सोनेरी प्रकाश पडतो).',
-        info: 'राष्ट्रकूट राजा कृष्ण प्रथम यांनी ८व्या शतकात हे मंदिर एकाच महाकाय खडकात वरून खाली कोरून घडवले आहे. हे जगातील सर्वात मोठे अखंड पाषाण शिल्प आहे.'
-      },
-      '2': {
-        angle: 'महादरवाजा किंवा राजसदरेवरून टकमक टोकाकडे तोंड करून वाइड शॉट घ्या. धुक्याच्या दिवसांत राजसदरेच्या कमानीमधून छत्रपतींच्या पुतळ्याचा फ्रेम-इन-फ्रेम शॉट अप्रतिम येतो.',
-        time: 'सकाळी ६:३० ते ९ (पावसाळ्यात किंवा हिवाळ्यात ढग खाली आलेले असताना).',
-        info: '१६७४ मध्ये छत्रपती शिवाजी महाराजांचा राज्याभिषेक याच किल्ल्यावर झाला. समुद्रसपाटीपासून हा किल्ला सुमारे २,७०० फूट उंचीवर आहे.'
-      },
-      '3': {
-        angle: 'धबधब्याच्या खालच्या दगडांवरून Portrait मोड किंवा Slow Shutter वापरून पाण्याचा प्रवाह मऊ (Silky Water Effect) दिसेल असा फोटो काढा.',
-        time: 'सकाळी ९ ते ११ (सूर्यकिरण थेट पाण्यावर पडतात तेव्हा इंद्रधनुष्य दिसण्याची शक्यता असते).',
-        info: 'कपिल मुनींच्या तपोभूमीमुळे या ठिकाणाला कपिलधार नाव पडले. पावसाळ्यात येथील निसर्गसौंदर्य आणि शांतता अनुभवण्यासारखी असते.'
-      },
-      '4': {
-        angle: 'मंदिराच्या मुख्य शिखराचा समोरून सिमेट्रिकल (Symmetrical) शॉट घ्या; संध्याकाळच्या दिव्यांच्या रोषणाईत शिखर अधिक भव्य दिसते.',
-        time: 'संध्याकाळी ६:३० नंतर किंवा पहाटे आरतीच्या वेळी.',
-        info: 'भारतातील १२ ज्योतिर्लिंगांपैकी एक अत्यंत जागृत स्थान. येथे भगवान विष्णू आणि महादेव यांचा एकत्रित वास मानला जातो.'
-      },
-      '5': {
-        angle: 'चांदमिनारच्या पायथ्याशी उभे राहून खालून वरच्या बाजूला (Low Angle) किल्ल्याचा बुरुज आणि चांदमिनार एकाच फ्रेममध्ये घ्या.',
-        time: 'सकाळी ७:३० ते ९:३० (किल्ल्यावर चढण्यासाठी ऊन वाढण्यापूर्वीची उत्तम वेळ).',
-        info: 'यादव काळात बांधलेला हा देवगिरी किल्ला त्याच्या अभेद्य खंदक, भूलभुलैया (अंधारी) आणि तिहेरी तटबंदीसाठी जगप्रसिद्ध आहे.'
-      },
-      '6': {
-        angle: 'मंदिर परिसरातील सुवर्ण कळस आणि मुख्य गोपुरमचा पार्श्वभूमीवर (Background) ठेवून क्लोज-अप किंवा मिड-शॉट घ्या (गाभाऱ्यात कॅमेरा बंद असतो).',
-        time: 'सकाळी ६ ते ८ दरम्यान (गर्दी तुलनेने कमी आणि प्रकाश स्वच्छ असतो).',
-        info: 'शेषाद्री पर्वतरांगांच्या सात टेकड्यांवर वसलेले हे जगातील सर्वात श्रीमंत आणि पवित्र तीर्थक्षेत्रांपैकी एक आहे.'
-      },
-      'ext-1': {
-        angle: 'चहाच्या मळ्यांच्या मधल्या पायवाटेवर चालताना पाठीमागून (Candid Walk Shot) किंवा ड्रोन-स्टाईल उंचावरून हिरव्यागार टेकड्यांचा पॅनोरमा शॉट घ्या.',
-        time: 'सकाळी ६ ते ८ (चहाच्या पानांवर दवबिंदू आणि डोंगरांवर धुके असताना).',
-        info: 'समुद्रसपाटीपासून १,६०० मीटर उंचीवरील मुन्नार ब्रिटिश काळापासून चहाच्या मळ्यांसाठी आणि नीलकुरिंजी फुलांसाठी प्रसिद्ध आहे.'
-      },
-      'ext-2': {
-        angle: 'माओटा तलावाच्या काठावरून पाण्यात पडणाऱ्या किल्ल्याच्या प्रतिबिंबासह (Reflection Shot) फोटो काढा.',
-        time: 'सूर्योदयाच्या वेळी किंवा सूर्यास्तापूर्वी १ तास आधी.',
-        info: 'राजा मानसिंग यांनी बांधलेला हा किल्ला हिंदू आणि राजपूत स्थापत्यकलेचा अप्रतिम संगम आहे.'
-      },
-      'ext-3': {
-        angle: 'महाकाल लोक कॉरिडॉरमधील भव्य स्तंभांच्या मधोमध उभे राहून लेअरिंग (Depth) शॉट घ्या; संध्याकाळी गोल्डन लाईटिंग अप्रतिम दिसते.',
-        time: 'संध्याकाळी ६ ते रात्री ८ (कॉरिडॉरच्या विद्युत रोषणाईत).',
-        info: 'क्षिप्रा नदीच्या काठावर वसलेले हे जगातील एकमेव दक्षिणमुखी ज्योतिर्लिंग आहे, जिथे भस्म आरती जगप्रसिद्ध आहे.'
-      }
-    };
 
-    const defaultGuide = {
-      angle: 'सूर्याचा प्रकाश तुमच्या चेहऱ्यावर किंवा वास्तूवर समोरून येईल अशा दिशेने उभे रहा. मोबाईल ग्रिड लाईन्स (Rule of Thirds) ऑन करून थोडा खालच्या अँगलने वाइड शॉट घ्या.',
-      time: 'सकाळी ७ ते ९:३० किंवा संध्याकाळी ४:३० ते ६ (Golden Hour).',
-      info: 'स्थानिक संस्कृती आणि निसर्गाचा आदर राखून या ठिकाणाचे सौंदर्य अनुभवा. स्वच्छता राखा आणि तुमचे बेस्ट फोटो PinDrop वर शेअर करा!'
-    };
-
-    // 2. Inject Photography & Heritage Guide Box inside Detail Modal
-    const modalDesc = document.getElementById('modalDesc');
-    if (modalDesc && !document.getElementById('photoGuideCard')) {
-      const guideBox = document.createElement('div');
-      guideBox.id = 'photoGuideCard';
-      guideBox.className = 'mb-4 bg-gradient-to-br from-[#1b1915] to-[#12100d] border border-[#d4af37]/35 rounded-xl p-3 space-y-2';
-      guideBox.innerHTML = `
-        <div class="flex items-center justify-between border-b border-[#d4af37]/20 pb-1.5">
-          <span class="text-xs font-bold text-[#d4af37]">🎬 फोटो काढण्याची पद्धत & माहिती</span>
-          <span class="text-[10px] bg-[#d4af37]/15 text-[#d4af37] px-2 py-0.5 rounded-full">Pro Tip</span>
-        </div>
-        <div class="text-xs text-[#e6dfd3] space-y-1.5 leading-relaxed">
-          <p><strong class="text-[#d4af37]">📸 बेस्ट अँगल:</strong> <span id="pgAngle"></span></p>
-          <p><strong class="text-[#d4af37]">⏰ उत्तम वेळ:</strong> <span id="pgTime"></span></p>
-          <p><strong class="text-[#d4af37]">🏛️ खास माहिती:</strong> <span id="pgInfo"></span></p>
-        </div>
-      `;
-      modalDesc.parentNode.insertBefore(guideBox, modalDesc.nextSibling);
-
-      const origOpen15 = window.openDetail;
-      if (typeof origOpen15 === 'function') {
-        window.openDetail = function(id) {
-          origOpen15(id);
-          const strId = String(id);
-          const customGuides = JSON.parse(localStorage.getItem('pindrop_custom_guides') || '{}');
-          const g = photoGuides[strId] || customGuides[strId] || defaultGuide;
-          document.getElementById('pgAngle').innerText = g.angle;
-          document.getElementById('pgTime').innerText = g.time;
-          document.getElementById('pgInfo').innerText = g.info;
-        };
-      }
+    function saveCurrentNote() {
+      if (!activeDetailId) return;
+      tripNotes[activeDetailId] = document.getElementById('placeNoteInput').value;
+      localStorage.setItem('pindrop_notes', JSON.stringify(tripNotes));
+      updateRankAndStats();
+      const tag = document.getElementById('noteSavedTag');
+      tag.classList.remove('hidden');
+      clearTimeout(tag._t);
+      tag._t = setTimeout(() => tag.classList.add('hidden'), 1500);
     }
 
-    // 3. Add Optional 'Best Photo Tip' field in Add Place Form
-    const pDesc = document.getElementById('pDesc');
-    if (pDesc && !document.getElementById('pPhotoTip')) {
-      const tipInput = document.createElement('input');
-      tipInput.type = 'text';
-      tipInput.id = 'pPhotoTip';
-      tipInput.placeholder = '📸 बेस्ट फोटो टिप (उदा. सकाळी ८ वाजता उजव्या बाजूने फोटो घ्या)';
-      tipInput.className = 'w-full bg-[#0e0d0b] border border-[#d4af37]/25 rounded-xl px-3 py-2 text-xs';
-      pDesc.parentNode.insertBefore(tipInput, pDesc.nextSibling);
-
-      const addForm = document.getElementById('addPlaceForm');
-      if (addForm) {
-        addForm.addEventListener('submit', function() {
-          const tipVal = tipInput.value.trim();
-          const nameVal = document.getElementById('pName').value.trim();
-          if (tipVal && nameVal) {
-            // Save tip locally and append to description so everyone sees it
-            const descEl = document.getElementById('pDesc');
-            if (!descEl.value.includes('📸 Photo Tip:')) {
-              descEl.value = `${descEl.value.trim()}\n\n📸 Photo Tip: ${tipVal}`;
-            }
-          }
-        }, true);
+    function toggleAudioGuide() {
+      if (!('speechSynthesis' in window)) return alert('Audio उपलब्ध नाही.');
+      const btn = document.getElementById('listenDescBtn');
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        btn.innerText = '🔊 माहिती ऐका (Audio Guide)';
+        return;
       }
-    }
-  })();
-</script>
-<!-- तुकडा १६: Cinematic Reel Slideshow Mode & Nearby Food/Fuel Quick Links -->
-<script>
-  (function() {
-    // 1. Cinematic Reel / Slideshow Mode Button in Header
-    const shareBtn = document.getElementById('shareSiteBtn') || document.querySelector('header button');
-    if (shareBtn && !document.getElementById('reelModeBtn')) {
-      const reelBtn = document.createElement('button');
-      reelBtn.id = 'reelModeBtn';
-      reelBtn.type = 'button';
-      reelBtn.className = 'bg-[#26231e] border border-[#d4af37]/40 active:scale-95 transition text-[#f5f0e6] font-semibold px-4 py-2.5 rounded-full text-xs';
-      reelBtn.innerText = '🎬 रील मोड';
-      shareBtn.parentNode.appendChild(reelBtn);
-
-      // Build Fullscreen Cinematic Slideshow Overlay
-      const reelOverlay = document.createElement('div');
-      reelOverlay.id = 'cinematicReelOverlay';
-      reelOverlay.className = 'fixed inset-0 z-[70] hidden bg-black flex flex-col justify-between p-5';
-      reelOverlay.innerHTML = `
-        <div class="flex justify-between items-center z-10">
-          <span class="text-xs font-display font-bold text-[#d4af37] tracking-widest">📍 PINDROP REEL</span>
-          <button type="button" id="closeReelBtn" class="bg-white/15 backdrop-blur text-white text-xs font-bold px-3.5 py-1.5 rounded-full">✕ बंद करा</button>
-        </div>
-        <div class="relative flex-1 my-4 rounded-2xl overflow-hidden border border-[#d4af37]/30 flex items-end">
-          <img id="reelSlideImg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[4000ms] ease-out scale-100" />
-          <div class="relative z-10 w-full bg-gradient-to-t from-black via-black/75 to-transparent p-5">
-            <p id="reelSlideLoc" class="text-xs text-[#d4af37] font-semibold mb-1"></p>
-            <h3 id="reelSlideTitle" class="font-royal text-2xl text-white mb-1"></h3>
-            <p id="reelSlideDesc" class="text-xs text-[#e6dfd3] line-clamp-2"></p>
-          </div>
-        </div>
-        <div class="flex justify-between items-center gap-3 z-10">
-          <button type="button" id="prevSlideBtn" class="bg-[#1b1915] border border-[#d4af37]/30 text-[#d4af37] px-4 py-2 rounded-xl text-xs font-bold">◀ मागे</button>
-          <button type="button" id="openReelDetailBtn" class="flex-1 bg-[#d4af37] text-black font-bold py-2.5 rounded-xl text-xs">📍 हे ठिकाण उघडा</button>
-          <button type="button" id="nextSlideBtn" class="bg-[#1b1915] border border-[#d4af37]/30 text-[#d4af37] px-4 py-2 rounded-xl text-xs font-bold">पुढे ▶</button>
-        </div>
-      `;
-      document.body.appendChild(reelOverlay);
-
-      let slideIdx = 0, slideTimer = null;
-      function showReelSlide(idx) {
-        if (typeof allPlaces === 'undefined' || !allPlaces.length) return;
-        slideIdx = (idx + allPlaces.length) % allPlaces.length;
-        const p = allPlaces[slideIdx];
-        const lang = (typeof currentLang !== 'undefined') ? currentLang : 'mr';
-        const img = document.getElementById('reelSlideImg');
-        img.style.transform = 'scale(1)';
-        img.src = p.img;
-        setTimeout(() => { img.style.transform = 'scale(1.12)'; }, 50);
-        document.getElementById('reelSlideLoc').innerText = [p.taluka, p.district, p.state].filter(Boolean).join(' • ');
-        document.getElementById('reelSlideTitle').innerText = p.name[lang] || p.name.en;
-        document.getElementById('reelSlideDesc').innerText = p.desc[lang] || p.desc.en;
-      }
-
-      reelBtn.onclick = function() {
-        reelOverlay.classList.remove('hidden');
-        showReelSlide(0);
-        clearInterval(slideTimer);
-        slideTimer = setInterval(() => showReelSlide(slideIdx + 1), 4500);
-      };
-
-      document.getElementById('closeReelBtn').onclick = function() {
-        reelOverlay.classList.add('hidden');
-        clearInterval(slideTimer);
-      };
-      document.getElementById('prevSlideBtn').onclick = () => { clearInterval(slideTimer); showReelSlide(slideIdx - 1); };
-      document.getElementById('nextSlideBtn').onclick = () => { clearInterval(slideTimer); showReelSlide(slideIdx + 1); };
-      document.getElementById('openReelDetailBtn').onclick = function() {
-        reelOverlay.classList.add('hidden');
-        clearInterval(slideTimer);
-        if (typeof openDetail === 'function' && allPlaces[slideIdx]) openDetail(allPlaces[slideIdx].id);
-      };
+      const utter = new SpeechSynthesisUtterance(`${document.getElementById('modalTitle').innerText}. ${document.getElementById('modalDesc').innerText}`);
+      utter.lang = currentLang === 'mr' ? 'mr-IN' : (currentLang === 'hi' ? 'hi-IN' : 'en-IN');
+      utter.onend = () => { btn.innerText = '🔊 माहिती ऐका (Audio Guide)'; };
+      btn.innerText = '⏹️ थांबवा (Stop)';
+      window.speechSynthesis.speak(utter);
     }
 
-    // 2. Add Nearby Food & Petrol Pump Quick Links inside Travel Links Row
-    const travelLinks = document.getElementById('travelQuickLinks');
-    if (travelLinks && !document.getElementById('placeFoodLink')) {
-      const foodBtn = document.createElement('a');
-      foodBtn.id = 'placeFoodLink';
-      foodBtn.target = '_blank';
-      foodBtn.className = 'text-center bg-[#0e0d0b] border border-[#d4af37]/25 text-[#f5f0e6] text-xs font-semibold py-2 rounded-xl';
-      foodBtn.innerText = '🍽️ जवळचे खाणे / नाश्ता';
-
-      const fuelBtn = document.createElement('a');
-      fuelBtn.id = 'placeFuelLink';
-      fuelBtn.target = '_blank';
-      fuelBtn.className = 'text-center bg-[#0e0d0b] border border-[#d4af37]/25 text-[#f5f0e6] text-xs font-semibold py-2 rounded-xl';
-      fuelBtn.innerText = '⛽ जवळचा पेट्रोल पंप';
-
-      travelLinks.appendChild(foodBtn);
-      travelLinks.appendChild(fuelBtn);
-
-      const origOpen16 = window.openDetail;
-      if (typeof origOpen16 === 'function') {
-        window.openDetail = function(id) {
-          origOpen16(id);
-          const title = document.getElementById('modalTitle').innerText;
-          foodBtn.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('restaurants near ' + title)}`;
-          fuelBtn.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('petrol pump near ' + title)}`;
-        };
-      }
-    }
-  })();
-</script>
-<!-- तुकडा १७: Google Search Ranking SEO, Marathi/Hindi Keywords & Schema.org -->
-<script>
-  (function() {
-    // 1. Update Page Title & Meta Tags for 'PinDrop' & 'पिनड्रॉप' Search Queries
-    document.title = "PinDrop (पिनड्रॉप) | PinDrop India - Discover Hidden Tourist Places by Sarthak Joshi";
-
-    const metaUpdates = [
-      { name: "description", content: "PinDrop (पिनड्रॉप) India - महाराष्ट्र आणि भारतातील प्रसिद्ध व लपलेली पर्यटन स्थळे शोधा. Created by Sarthak Joshi (SXIII STUDIOS)." },
-      { name: "keywords", content: "PinDrop, पिनड्रॉप, पिनड्रॉप इंडिया, PinDrop India, PinDrop website, Sarthak Joshi, SXIII STUDIOS, Maharashtra hidden places, tourist places near me" },
-      { name: "robots", content: "index, follow" }
-    ];
-
-    metaUpdates.forEach(m => {
-      let tag = document.querySelector(`meta[name="${m.name}"]`);
-      if (!tag) {
-        tag = document.createElement('meta');
-        tag.setAttribute('name', m.name);
-        document.head.appendChild(tag);
-      }
-      tag.setAttribute('content', m.content);
-    });
-
-    // 2. Add Canonical URL so Google indexes the exact GitHub Pages link
-    if (!document.querySelector('link[rel="canonical"]')) {
-      const link = document.createElement('link');
-      link.rel = 'canonical';
-      link.href = 'https://sarthakkrushnajoshi-cyber.github.io/Pindrop-india/';
-      document.head.appendChild(link);
+    function startVoiceSearch() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return alert('या ब्राउझरमध्ये Voice Search उपलब्ध नाही.');
+      const btn = document.getElementById('voiceSearchBtn');
+      const rec = new SR();
+      rec.lang = currentLang === 'mr' ? 'mr-IN' : (currentLang === 'hi' ? 'hi-IN' : 'en-IN');
+      btn.innerText = '🔴';
+      rec.onresult = ev => { document.getElementById('searchInput').value = ev.results[0][0].transcript; btn.innerText = '🎙️'; renderPlaces(); };
+      rec.onerror = rec.onend = () => { btn.innerText = '🎙️'; };
+      rec.start();
     }
 
-    // 3. Inject Google Rich Results Schema (WebSite + WebApplication)
-    if (!document.getElementById('pindrop-schema')) {
-      const schemaScript = document.createElement('script');
-      schemaScript.id = 'pindrop-schema';
-      schemaScript.type = 'application/ld+json';
-      schemaScript.text = JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "PinDrop",
-        "alternateName": ["पिनड्रॉप", "PinDrop India", "पिनड्रॉप इंडिया"],
-        "url": "https://sarthakkrushnajoshi-cyber.github.io/Pindrop-india/",
-        "description": "Discover famous and hidden tourist destinations across Maharashtra and India with photos, GPS coordinates, and travel guides.",
-        "author": {
-          "@type": "Person",
-          "name": "Sarthak Joshi"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "SXIII STUDIOS"
-        }
+    function sortByNearMe() {
+      const btn = document.getElementById('nearMeBtn');
+      if (!navigator.geolocation) return alert('GPS उपलब्ध नाही.');
+      btn.innerText = '⏳...';
+      navigator.geolocation.getCurrentPosition(pos => {
+        userLat = pos.coords.latitude; userLng = pos.coords.longitude;
+        allPlaces.sort((a, b) => calcDistanceKm(userLat, userLng, a.lat, a.lng) - calcDistanceKm(userLat, userLng, b.lat, b.lng));
+        btn.innerText = '📍 Near Me ✓';
+        renderPlaces();
+      }, () => { btn.innerText = '📍 Near Me'; alert('लोकेशन परवानगी द्या.'); });
+    }
+
+    function openSurprisePlace() {
+      if (allPlaces.length) openDetail(allPlaces[Math.floor(Math.random() * allPlaces.length)].id);
+    }
+
+    function buildSavedTripRoute() {
+      if (savedIds.length < 2) return alert('रोड-ट्रिप रूट बनवण्यासाठी किमान २ ठिकाणे ❤️ Save करा!');
+      const spots = allPlaces.filter(p => savedIds.includes(String(p.id)));
+      window.open(`https://www.google.com/maps/dir/${spots.map(p => `${p.lat},${p.lng}`).join('/')}`, '_blank');
+    }
+
+    function shareWebsite() {
+      const text = `📍 *PinDrop India* - भारताची प्रसिद्ध आणि लपलेली रत्ने शोधा!\nCreated by Sarthak Joshi (SXIII STUDIOS)\n${SITE_URL}`;
+      if (navigator.share) navigator.share({ title: 'PinDrop India', text, url: SITE_URL }).catch(() => {});
+      else window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function copyCurrentGps() {
+      const m = document.getElementById('modalMapBtn').href.match(/destination=([-0-9.]+),([-0-9.]+)/);
+      if (!m) return;
+      navigator.clipboard.writeText(`${m[1]}, ${m[2]}`).then(() => {
+        const b = document.getElementById('copyGpsBtn');
+        b.innerText = '✓ GPS कॉपी झाले!';
+        setTimeout(() => { b.innerText = '📋 GPS कॉपी करा'; }, 2000);
       });
-      document.head.appendChild(schemaScript);
     }
-  })();
-</script>
 
-  <!-- तुकडा १८: Emergency Click & Language Button Fix -->
-<script>
-  (function() {
-    // 1. Hide any stuck invisible overlay blocking clicks
-    ['detailModal', 'addModal', 'imgZoomOverlay', 'cinematicReelOverlay'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el && !el.classList.contains('hidden')) el.classList.add('hidden');
-    });
-
-    // 2. Bulletproof Language Switcher (मराठी / हिंदी / EN)
-    window.setLang = function(lang) {
-      window.currentLang = lang;
-      ['mr', 'hi', 'en'].forEach(l => {
-        const b = document.getElementById('btn-' + l);
-        if (b) {
-          b.className = (l === lang)
-            ? 'px-2.5 py-1 rounded-full bg-[#d4af37] text-black font-bold'
-            : 'px-2.5 py-1 rounded-full text-[#f5f0e6]';
-        }
+    function copyFullTripText() {
+      const full = `📍 ${document.getElementById('modalTitle').innerText}\n📌 ${document.getElementById('modalMeta').innerText}\n✨ ${document.getElementById('modalDesc').innerText}\n🧭 Maps: ${document.getElementById('modalMapBtn').href}\n🌐 PinDrop: ${SITE_URL}`;
+      navigator.clipboard.writeText(full).then(() => {
+        const b = document.getElementById('copyTripCardBtn');
+        b.innerText = '✓ कॉपी झाले!';
+        setTimeout(() => { b.innerText = '📄 माहिती कॉपी करा'; }, 2000);
       });
+    }
 
-      const dict = {
-        mr: { heroTitle: "भारताची प्रसिद्ध आणि लपलेली रत्ने शोधा", heroSub: "फक्त राज्य दाबा → जिल्हा दाबा → तालुका निवडा!", addBtn: "फोटो & ठिकाण जोडा", shareSite: "साईट शेअर करा", lblSt: "१. राज्य निवडा (State):", lblDt: "२. जिल्हा निवडा (District):", lblTl: "३. तालुका निवडा (Taluka):", searchPh: "किंवा थेट नाव शोधा...", goMap: "लोकेशनवर जा (Google Maps)", waShare: "WhatsApp वर मित्रांना शेअर करा" },
-        hi: { heroTitle: "भारत के प्रसिद्ध और छिपे हुए रत्न खोजें", heroSub: "बस राज्य दबाएं → जिला दबाएं → तालुका चुनें!", addBtn: "फोटो और स्थान जोड़ें", shareSite: "साइट शेयर करें", lblSt: "१. राज्य चुनें (State):", lblDt: "२. जिला चुनें (District):", lblTl: "३. तालुका चुनें (Taluka):", searchPh: "या सीधे नाम खोजें...", goMap: "लोकेशन पर जाएं (Google Maps)", waShare: "WhatsApp पर दोस्तों को शेयर करें" },
-        en: { heroTitle: "Discover India's Iconic & Secret Places", heroSub: "Tap State → Tap District → Tap Taluka!", addBtn: "Post Photo & Place", shareSite: "Share Website", lblSt: "1. Select State:", lblDt: "2. Select District:", lblTl: "3. Select Taluka:", searchPh: "Or search place directly...", goMap: "Navigate on Google Maps", waShare: "Share with Friends on WhatsApp" }
+    function downloadStoryCard() {
+      const title = document.getElementById('modalTitle').innerText;
+      const meta = document.getElementById('modalMeta').innerText;
+      const btn = document.getElementById('instaCardBtn');
+      btn.innerText = '⏳ Story Card तयार होत आहे...';
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function() {
+        const c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#0e0d0b'; ctx.fillRect(0, 0, 1080, 1920);
+        ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 8; ctx.strokeRect(45, 45, 990, 1830);
+        ctx.fillStyle = '#d4af37'; ctx.font = 'bold 42px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('📍 PINDROP INDIA', 540, 145);
+        ctx.drawImage(img, 85, 250, 910, 980);
+        ctx.fillStyle = '#f5f0e6'; ctx.font = 'bold 56px serif'; ctx.fillText(title.slice(0, 28), 540, 1340);
+        ctx.fillStyle = '#d4af37'; ctx.font = 'bold 34px sans-serif'; ctx.fillText(meta.slice(0, 42), 540, 1410);
+        ctx.fillStyle = '#7a7469'; ctx.font = '26px sans-serif'; ctx.fillText('PinDrop • Created by Sarthak Joshi (SXIII STUDIOS)', 540, 1810);
+        const a = document.createElement('a'); a.download = `PinDrop-${title.replace(/\s+/g, '_')}.png`; a.href = c.toDataURL('image/png'); a.click();
+        btn.innerText = '✓ Story Card डाउनलोड झाले!';
+        setTimeout(() => { btn.innerText = '📸 Instagram Story Card डाउनलोड करा'; }, 2500);
       };
+      img.onerror = () => { alert('स्वतः अपलोड केलेल्या फोटोंवर Story Card उत्तम तयार होते!'); btn.innerText = '📸 Instagram Story Card डाउनलोड करा'; };
+      img.src = document.getElementById('modalImg').src;
+    }
 
-      const t = dict[lang] || dict.mr;
-      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
-      setTxt('t-heroTitle', t.heroTitle);
-      setTxt('t-heroSub', t.heroSub);
-      setTxt('t-addBtn', t.addBtn);
-      setTxt('t-shareSiteBtn', t.shareSite);
-      setTxt('t-modalAddTitle', t.addBtn);
-      setTxt('lbl-st', t.lblSt);
-      setTxt('lbl-dt', t.lblDt);
-      setTxt('lbl-tl', t.lblTl);
-      setTxt('t-goMap', t.goMap);
-      setTxt('t-waShare', t.waShare);
-      const sInp = document.getElementById('searchInput');
-      if (sInp) sInp.placeholder = t.searchPh;
+    function zoomModalImg() {
+      document.getElementById('zoomedFullImg').src = document.getElementById('modalImg').src;
+      document.getElementById('imgZoomOverlay').classList.remove('hidden');
+    }
 
-      if (typeof window.renderPlaces === 'function') {
-        try { window.renderPlaces(); } catch (e) {}
+    let reelIdx = 0, reelTimer = null;
+    function showReel(idx) {
+      if (!allPlaces.length) return;
+      reelIdx = (idx + allPlaces.length) % allPlaces.length;
+      const p = allPlaces[reelIdx];
+      const img = document.getElementById('reelSlideImg');
+      img.style.transform = 'scale(1)'; img.src = p.img;
+      setTimeout(() => { img.style.transform = 'scale(1.12)'; }, 50);
+      document.getElementById('reelSlideLoc').innerText = [p.taluka, p.district, p.state].filter(Boolean).join(' • ');
+      document.getElementById('reelSlideTitle').innerText = p.name[currentLang] || p.name.en;
+      document.getElementById('reelSlideDesc').innerText = p.desc[currentLang] || p.desc.en;
+    }
+    function openReelMode() { document.getElementById('cinematicReelOverlay').classList.remove('hidden'); showReel(0); clearInterval(reelTimer); reelTimer = setInterval(() => showReel(reelIdx + 1), 4500); }
+    function closeReelMode() { document.getElementById('cinematicReelOverlay').classList.add('hidden'); clearInterval(reelTimer); }
+    function stepReel(d) { clearInterval(reelTimer); showReel(reelIdx + d); }
+    function openReelPlace() { closeReelMode(); if (allPlaces[reelIdx]) openDetail(allPlaces[reelIdx].id); }
+
+    function initAddDropdowns() {
+      document.getElementById('pState').innerHTML = Object.keys(indiaData).map(s => `<option value="${s}">${s}</option>`).join('');
+      fillAddDist();
+    }
+    function fillAddDist() {
+      const st = document.getElementById('pState').value;
+      document.getElementById('pDist').innerHTML = Object.keys(indiaData[st] || {}).map(d => `<option value="${d}">${d}</option>`).join('');
+      fillAddTaluka();
+    }
+    function fillAddTaluka() {
+      const st = document.getElementById('pState').value, dt = document.getElementById('pDist').value;
+      document.getElementById('pTaluka').innerHTML = ((indiaData[st] && indiaData[st][dt]) || []).map(t => `<option value="${t}">${t}</option>`).join('');
+    }
+    function openAddModalSmart() {
+      if (selState) {
+        document.getElementById('pState').value = selState; fillAddDist();
+        if (selDist) { document.getElementById('pDist').value = selDist; fillAddTaluka(); if (selTaluka) document.getElementById('pTaluka').value = selTaluka; }
       }
-    };
+      openModal('addModal');
+    }
+    function previewUploadPhoto(inp) {
+      const f = inp.files && inp.files[0], box = document.getElementById('uploadPreviewBox');
+      if (!f) return box.classList.add('hidden');
+      const r = new FileReader(); r.onload = e => { document.getElementById('uploadPreviewImg').src = e.target.result; box.classList.remove('hidden'); }; r.readAsDataURL(f);
+    }
+    function getGPS() {
+      const btn = document.getElementById('gpsBtn');
+      if (!navigator.geolocation) return alert('GPS उपलब्ध नाही.');
+      btn.innerText = '⏳ लोकेशन शोधत आहे...';
+      navigator.geolocation.getCurrentPosition(pos => {
+        document.getElementBy 
+     function getGPS() {
+      const btn = document.getElementById('gpsBtn');
+      if (!navigator.geolocation) return alert('GPS उपलब्ध नाही.');
+      btn.innerText = '⏳ लोकेशन शोधत आहे...';
+      navigator.geolocation.getCurrentPosition(pos => {
+        document.getElementById('pLat').value = pos.coords.latitude.toFixed(5);
+        document.getElementById('pLng').value = pos.coords.longitude.toFixed(5);
+        btn.innerText = '📍 GPS लोकेशन घेतले ✓';
+      }, () => { btn.innerText = '📍 आत्ताचे GPS लोकेशन घ्या'; alert('लोकेशन परवानगी द्या.'); });
+    }
 
-    // 3. Re-bind click listeners directly on language buttons in case inline onclick broke
-    ['mr', 'hi', 'en'].forEach(l => {
-      const btn = document.getElementById('btn-' + l);
-      if (btn) {
-        btn.style.pointerEvents = 'auto';
-        btn.style.cursor = 'pointer';
-        btn.onclick = function(e) {
-          e.preventDefault();
-          e.stopPropagation();
-          window.setLang(l);
+    document.getElementById('addPlaceForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!sb) return alert('डेटाबेस लोड होत आहे...');
+      const btn = document.getElementById('submitBtn'); btn.disabled = true; btn.innerText = 'अपलोड होत आहे...';
+      const file = document.getElementById('pPhoto').files[0], reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = async function() {
+          const c = document.createElement('canvas'), scale = Math.min(1, 800 / img.width);
+          c.width = img.width * scale; c.height = img.height * scale;
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          const locCombined = [document.getElementById('pState').value, document.getElementById('pDist').value, document.getElementById('pTaluka').value].join('|');
+          const tip = document.getElementById('pPhotoTip').value.trim();
+          const descFull = document.getElementById('pDesc').value.trim() + (tip ? `\n\n📸 Photo Tip: ${tip}` : '');
+          const { error } = await sb.from('places').insert([{ name: document.getElementById('pName').value, state: locCombined, category: 'Place', description: descFull, lat: parseFloat(document.getElementById('pLat').value), lng: parseFloat(document.getElementById('pLng').value), img: c.toDataURL('image/jpeg', 0.75) }]);
+          btn.disabled = false; btn.innerText = 'सबमिट करा (Publish)';
+          if (error) alert(error.message);
+          else { alert('तुमचे ठिकाण लाइव्ह जोडले गेले!'); closeModal('addModal'); e.target.reset(); document.getElementById('uploadPreviewBox').classList.add('hidden'); loadPlacesFromDB(); }
         };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    async function loadPlacesFromDB() {
+      renderPlaces(); updateRankAndStats();
+      if (!sb) return;
+      try {
+        const { data } = await sb.from('places').select('*').order('created_at', { ascending: false });
+        if (data) {
+          const dbPlaces = data.map(i => {
+            const parts = (i.state || '').split('|');
+            return { id: 'db-' + i.id, name: { mr: i.name, hi: i.name, en: i.name }, state: parts[0] || '', district: parts[1] || '', taluka: parts[2] || '', desc: { mr: i.description, hi: i.description, en: i.description }, lat: i.lat, lng: i.lng, img: i.img };
+          });
+          allPlaces = [...dbPlaces, ...defaultPlaces];
+          renderPlaces(); updateRankAndStats();
+        }
+      } catch (e) {}
+    }
+
+    async function deleteDbPlace(e, rawId) {
+      e.stopPropagation();
+      if (!confirm('हे ठिकाण कायमचे डिलीट करायचे का?')) return;
+      const { error } = await sb.from('places').delete().eq('id', String(rawId).replace('db-', ''));
+      if (error) return alert(error.message);
+      alert('ठिकाण डिलीट केले!'); loadPlacesFromDB();
+    }
+
+    let tapCnt = 0, tapTmr = null;
+    document.getElementById('footerCopyright').addEventListener('click', function() {
+      tapCnt++; clearTimeout(tapTmr); tapTmr = setTimeout(() => { tapCnt = 0; }, 1500);
+      if (tapCnt >= 5) {
+        tapCnt = 0;
+        if (isAdmin) { isAdmin = false; sessionStorage.removeItem('pindrop_admin'); alert('Admin Mode बंद केले.'); renderPlaces(); }
+        else if (prompt('SXIII Admin Password टाका:') === 'sxiii2026') { isAdmin = true; sessionStorage.setItem('pindrop_admin', '1'); alert('Admin Mode सुरू झाले!'); renderPlaces(); }
       }
     });
 
-    // 4. Ensure State / District / Taluka bars & Cards are always clickable
-    if (typeof window.renderBars === 'function') {
-      try { window.renderBars(); } catch (e) {}
+    window.addEventListener('scroll', () => document.getElementById('backTopBtn').classList.toggle('hidden', window.scrollY < 350));
+    window.addEventListener('offline', () => document.getElementById('netStatusBanner').classList.remove('hidden'));
+    window.addEventListener('online', () => document.getElementById('netStatusBanner').classList.add('hidden'));
+    window.addEventListener('deviceorientation', ev => {
+      if (ev.alpha === null) return;
+      const deg = Math.round(360 - ev.alpha);
+      const dirs = ['उत्तर (N)', 'ईशान्य (NE)', 'पूर्व (E)', 'आग्नेय (SE)', 'दक्षिण (S)', 'नैऋत्य (SW)', 'पश्चिम (W)', 'वायव्य (NW)'];
+      document.getElementById('liveCompassVal').innerText = `${dirs[Math.round(deg / 45) % 8]} • ${deg}°`;
+    });
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) {
+      if (id === 'detailModal' && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById(id).classList.add('hidden');
     }
-    if (typeof window.renderPlaces === 'function') {
-      try { window.renderPlaces(); } catch (e) {}
+
+    renderBars(); initAddDropdowns(); loadPlacesFromDB();
+  </script>
+  <script>
+  (function() {
+    // 1. Auto-save places offline & fallback for broken images
+    window.addEventListener('error', function(e) {
+      if (e.target && e.target.tagName === 'IMG') {
+        e.target.onerror = null;
+        e.target.src = 'https://images.unsplash.com/photo-1623059508779-2542c6e83753?auto=format&fit=crop&w=800&q=80';
+      }
+    }, true);
+
+    // 2. Show custom uploaded Photo Tip inside the Pro Tip Box
+    const origOpen = window.openDetail;
+    if (typeof origOpen === 'function') {
+      window.openDetail = function(id) {
+        origOpen(id);
+        const descEl = document.getElementById('modalDesc');
+        const angleEl = document.getElementById('pgAngle');
+        if (descEl && angleEl && descEl.innerText.includes('📸 Photo Tip:')) {
+          const parts = descEl.innerText.split('📸 Photo Tip:');
+          descEl.innerText = parts[0].trim();
+          angleEl.innerText = parts[1].trim();
+        }
+      };
     }
   })();
-</script>
+  </script>
+</body>
+</html>
