@@ -1309,3 +1309,74 @@
     }
   })();
 </script>
+
+  <!-- तुकडा १८: Emergency Click & Language Button Fix -->
+<script>
+  (function() {
+    // 1. Hide any stuck invisible overlay blocking clicks
+    ['detailModal', 'addModal', 'imgZoomOverlay', 'cinematicReelOverlay'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && !el.classList.contains('hidden')) el.classList.add('hidden');
+    });
+
+    // 2. Bulletproof Language Switcher (मराठी / हिंदी / EN)
+    window.setLang = function(lang) {
+      window.currentLang = lang;
+      ['mr', 'hi', 'en'].forEach(l => {
+        const b = document.getElementById('btn-' + l);
+        if (b) {
+          b.className = (l === lang)
+            ? 'px-2.5 py-1 rounded-full bg-[#d4af37] text-black font-bold'
+            : 'px-2.5 py-1 rounded-full text-[#f5f0e6]';
+        }
+      });
+
+      const dict = {
+        mr: { heroTitle: "भारताची प्रसिद्ध आणि लपलेली रत्ने शोधा", heroSub: "फक्त राज्य दाबा → जिल्हा दाबा → तालुका निवडा!", addBtn: "फोटो & ठिकाण जोडा", shareSite: "साईट शेअर करा", lblSt: "१. राज्य निवडा (State):", lblDt: "२. जिल्हा निवडा (District):", lblTl: "३. तालुका निवडा (Taluka):", searchPh: "किंवा थेट नाव शोधा...", goMap: "लोकेशनवर जा (Google Maps)", waShare: "WhatsApp वर मित्रांना शेअर करा" },
+        hi: { heroTitle: "भारत के प्रसिद्ध और छिपे हुए रत्न खोजें", heroSub: "बस राज्य दबाएं → जिला दबाएं → तालुका चुनें!", addBtn: "फोटो और स्थान जोड़ें", shareSite: "साइट शेयर करें", lblSt: "१. राज्य चुनें (State):", lblDt: "२. जिला चुनें (District):", lblTl: "३. तालुका चुनें (Taluka):", searchPh: "या सीधे नाम खोजें...", goMap: "लोकेशन पर जाएं (Google Maps)", waShare: "WhatsApp पर दोस्तों को शेयर करें" },
+        en: { heroTitle: "Discover India's Iconic & Secret Places", heroSub: "Tap State → Tap District → Tap Taluka!", addBtn: "Post Photo & Place", shareSite: "Share Website", lblSt: "1. Select State:", lblDt: "2. Select District:", lblTl: "3. Select Taluka:", searchPh: "Or search place directly...", goMap: "Navigate on Google Maps", waShare: "Share with Friends on WhatsApp" }
+      };
+
+      const t = dict[lang] || dict.mr;
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+      setTxt('t-heroTitle', t.heroTitle);
+      setTxt('t-heroSub', t.heroSub);
+      setTxt('t-addBtn', t.addBtn);
+      setTxt('t-shareSiteBtn', t.shareSite);
+      setTxt('t-modalAddTitle', t.addBtn);
+      setTxt('lbl-st', t.lblSt);
+      setTxt('lbl-dt', t.lblDt);
+      setTxt('lbl-tl', t.lblTl);
+      setTxt('t-goMap', t.goMap);
+      setTxt('t-waShare', t.waShare);
+      const sInp = document.getElementById('searchInput');
+      if (sInp) sInp.placeholder = t.searchPh;
+
+      if (typeof window.renderPlaces === 'function') {
+        try { window.renderPlaces(); } catch (e) {}
+      }
+    };
+
+    // 3. Re-bind click listeners directly on language buttons in case inline onclick broke
+    ['mr', 'hi', 'en'].forEach(l => {
+      const btn = document.getElementById('btn-' + l);
+      if (btn) {
+        btn.style.pointerEvents = 'auto';
+        btn.style.cursor = 'pointer';
+        btn.onclick = function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          window.setLang(l);
+        };
+      }
+    });
+
+    // 4. Ensure State / District / Taluka bars & Cards are always clickable
+    if (typeof window.renderBars === 'function') {
+      try { window.renderBars(); } catch (e) {}
+    }
+    if (typeof window.renderPlaces === 'function') {
+      try { window.renderPlaces(); } catch (e) {}
+    }
+  })();
+</script>
