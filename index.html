@@ -904,3 +904,111 @@
   </script>
 </body>
 </html>
+<script>
+  (function() {
+    // Emergency Recovery: Ensure States & Places Grid render even if middle script had a syntax hiccup
+    const fallbackStates = {
+      "Maharashtra": {
+        "Chhatrapati Sambhajinagar": ["Chhatrapati Sambhajinagar", "Gangapur", "Vaijapur", "Paithan", "Khuldabad", "Kannad", "Sillod", "Soygaon", "Phulambri"],
+        "Beed": ["Beed", "Parli", "Ambajogai", "Georai", "Majalgaon"],
+        "Pune": ["Pune City", "Junnar", "Velhe", "Mulshi", "Maval", "Bhor"],
+        "Raigad": ["Alibag", "Mahad", "Murud", "Panvel", "Karjat"],
+        "Satara": ["Satara", "Mahabaleshwar", "Wai", "Karad"],
+        "Nashik": ["Nashik", "Igatpuri", "Trimbakeshwar"],
+        "Kolhapur": ["Karvir", "Panhala", "Radhanagari"],
+        "Ratnagiri": ["Ratnagiri", "Dapoli", "Guhagar"],
+        "Sindhudurg": ["Malvan", "Vengurla", "Sawantwadi"]
+      },
+      "Rajasthan": { "Jaipur": ["Jaipur", "Amer"], "Udaipur": ["Udaipur"] },
+      "Kerala": { "Idukki": ["Munnar"], "Alappuzha": ["Alappuzha"] },
+      "Madhya Pradesh": { "Ujjain": ["Ujjain"] },
+      "Andhra Pradesh": { "Tirupati": ["Tirupati (Tirumala)"] }
+    };
+
+    const fallbackPlaces = [
+      { id: '1', name: { mr: "वेरूळ लेणी (Ellora Caves)", hi: "एलोरा की गुफाएं", en: "Ellora Caves" }, state: "Maharashtra", district: "Chhatrapati Sambhajinagar", taluka: "Khuldabad", desc: { mr: "अखंड दगडात कोरलेले अद्भुत कैलास मंदिर.", hi: "एक ही चट्टान में बना कैलाश मंदिर।", en: "Monolithic rock-cut Kailasa Temple." }, lat: 20.0268, lng: 75.1771, img: "https://images.unsplash.com/photo-1623059508779-2542c6e83753?auto=format&fit=crop&w=800&q=80" },
+      { id: '2', name: { mr: "किल्ले रायगड (Raigad Fort)", hi: "रायगढ़ किला", en: "Raigad Fort" }, state: "Maharashtra", district: "Raigad", taluka: "Mahad", desc: { mr: "छत्रपती शिवाजी महाराजांच्या स्वराज्याची भव्य राजधानी.", hi: "स्वराज्य की भव्य राजधानी।", en: "Grand capital of Hindavi Swarajya." }, lat: 18.2347, lng: 73.4464, img: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=800&q=80" },
+      { id: '3', name: { mr: "कपिलधार धबधबा (Kapildhara)", hi: "कपिलधार झरना", en: "Kapildhara Waterfall" }, state: "Maharashtra", district: "Beed", taluka: "Beed", desc: { mr: "बीड जवळील निसर्गरम्य धबधबा आणि शांत मंदिर परिसर.", hi: "बीड के पास स्थित सुंदर झरना।", en: "Scenic waterfall and temple near Beed." }, lat: 18.9285, lng: 75.6761, img: "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=800&q=80" },
+      { id: '4', name: { mr: "परळी वैजनाथ ज्योतिर्लिंग", hi: "परली वैजनाथ मंदिर", en: "Parli Vaijnath Temple" }, state: "Maharashtra", district: "Beed", taluka: "Parli", desc: { mr: "भारतातील बारा ज्योतिर्लिंगांपैकी एक पवित्र तीर्थक्षेत्र.", hi: "बारह ज्योतिर्लिंगों में से एक पवित्र धाम।", en: "One of the twelve sacred Jyotirlinga temples." }, lat: 18.8486, lng: 76.5189, img: "https://images.unsplash.com/photo-1600100397608-f010f423b971?auto=format&fit=crop&w=800&q=80" },
+      { id: '5', name: { mr: "दौलताबाद (देवगिरी) किल्ला", hi: "दौलताबाद किला", en: "Daulatabad Fort" }, state: "Maharashtra", district: "Chhatrapati Sambhajinagar", taluka: "Chhatrapati Sambhajinagar", desc: { mr: "अभेद्य तटबंदी असलेला ऐतिहासिक किल्ला.", hi: "अभेद्य किलेबंदी वाला ऐतिहासिक किला।", en: "Invincible 12th-century hill fortress." }, lat: 19.9428, lng: 75.2131, img: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80" },
+      { id: '6', name: { mr: "तिरुपती बालाजी मंदिर", hi: "तिरुपति बालाजी मंदिर", en: "Tirupati Balaji Temple" }, state: "Andhra Pradesh", district: "Tirupati", taluka: "Tirupati (Tirumala)", desc: { mr: "तिरुमला टेकड्यांवर वसलेले श्री वेंकटेश्वर मंदिर.", hi: "तिरुमला पहाड़ियों पर स्थित पवित्र मंदिर।", en: "Sacred hill temple of Lord Venkateswara." }, lat: 13.6833, lng: 79.3472, img: "https://images.unsplash.com/photo-1623059508779-2542c6e83753?auto=format&fit=crop&w=800&q=80" }
+    ];
+
+    const stateBar = document.getElementById('stateBar');
+    const grid = document.getElementById('placesGrid');
+
+    // Only activate recovery if main script failed to populate stateBar or placesGrid
+    if (stateBar && stateBar.innerHTML.trim() === '') {
+      const dataObj = (typeof indiaData !== 'undefined') ? indiaData : fallbackStates;
+      const placesArr = (typeof allPlaces !== 'undefined' && allPlaces.length) ? allPlaces : fallbackPlaces;
+      let st = '', dt = '', tl = '', lang = 'mr';
+
+      window.setLang = function(l) {
+        lang = l;
+        ['mr', 'hi', 'en'].forEach(x => {
+          const b = document.getElementById('btn-' + x);
+          if (b) b.className = x === l ? 'px-2.5 py-1 rounded-full bg-[#d4af37] text-black font-bold' : 'px-2.5 py-1 rounded-full text-[#f5f0e6]';
+        });
+        drawAll();
+      };
+
+      window.pickState = s => { st = st === s ? '' : s; dt = ''; tl = ''; drawAll(); };
+      window.pickDist = d => { dt = dt === d ? '' : d; tl = ''; drawAll(); };
+      window.pickTaluka = t => { tl = tl === t ? '' : t; drawAll(); };
+      window.resetFilter = () => { st = ''; dt = ''; tl = ''; document.getElementById('searchInput').value = ''; drawAll(); };
+      window.openAddModalSmart = () => document.getElementById('addModal').classList.remove('hidden');
+      window.closeModal = id => document.getElementById(id).classList.add('hidden');
+      window.openDetail = id => {
+        const p = placesArr.find(i => String(i.id) === String(id));
+        if (!p) return;
+        document.getElementById('modalImg').src = p.img;
+        document.getElementById('modalTitle').innerText = p.name[lang] || p.name.en;
+        document.getElementById('modalMeta').innerText = [p.taluka, p.district, p.state].filter(Boolean).join(' • ');
+        document.getElementById('modalDesc').innerText = p.desc[lang] || p.desc.en;
+        document.getElementById('modalMapBtn').href = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
+        document.getElementById('detailModal').classList.remove('hidden');
+      };
+
+      function drawAll() {
+        stateBar.innerHTML = Object.keys(dataObj).map(s => `<button type="button" onclick="pickState('${s}')" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border ${st === s ? 'bg-[#d4af37] text-black border-[#d4af37]' : 'bg-[#0e0d0b] text-[#f5f0e6] border-[#d4af37]/30'}">${s}</button>`).join('');
+        const distBox = document.getElementById('distBox'), talukaBox = document.getElementById('talukaBox');
+        if (st && dataObj[st]) {
+          distBox.classList.remove('hidden');
+          document.getElementById('distBar').innerHTML = Object.keys(dataObj[st]).map(d => `<button type="button" onclick="pickDist('${d}')" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border ${dt === d ? 'bg-[#d4af37] text-black border-[#d4af37]' : 'bg-[#0e0d0b] text-[#f5f0e6] border-[#d4af37]/30'}">${d}</button>`).join('');
+        } else distBox.classList.add('hidden');
+        if (st && dt && dataObj[st][dt]) {
+          talukaBox.classList.remove('hidden');
+          document.getElementById('talukaBar').innerHTML = dataObj[st][dt].map(t => `<button type="button" onclick="pickTaluka('${t}')" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border ${tl === t ? 'bg-[#d4af37] text-black border-[#d4af37]' : 'bg-[#0e0d0b] text-[#f5f0e6] border-[#d4af37]/30'}">${t}</button>`).join('');
+        } else talukaBox.classList.add('hidden');
+
+        const q = (document.getElementById('searchInput').value || '').toLowerCase();
+        const list = placesArr.filter(p => {
+          if (st && p.state !== st) return false;
+          if (dt && p.district !== dt) return false;
+          if (tl && p.taluka !== tl) return false;
+          if (q && !`${p.name.mr} ${p.name.en} ${p.state} ${p.district} ${p.taluka}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        document.getElementById('placeCountText').innerText = `📍 एकूण ${list.length} ठिकाणे उपलब्ध`;
+        grid.innerHTML = list.map(p => `
+          <div class="bg-[#171512] border border-[#d4af37]/20 rounded-2xl overflow-hidden flex flex-col justify-between">
+            <div onclick="openDetail('${p.id}')" class="cursor-pointer">
+              <img src="${p.img}" class="w-full h-48 object-cover" />
+              <div class="p-4">
+                <p class="text-[11px] text-[#d4af37] mb-1">${p.taluka}, ${p.district}, ${p.state}</p>
+                <h3 class="font-royal text-xl mb-1">${p.name[lang] || p.name.en}</h3>
+                <p class="text-xs text-[#b8b0a2] line-clamp-2">${p.desc[lang] || p.desc.en}</p>
+              </div>
+            </div>
+            <div class="px-4 pb-4 flex gap-2">
+              <button type="button" onclick="openDetail('${p.id}')" class="flex-1 bg-[#26231e] text-xs font-semibold py-2 rounded-xl">माहिती पहा</button>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}" target="_blank" class="bg-[#d4af37] text-black text-xs font-bold px-3 py-2 rounded-xl">🧭 Maps</a>
+            </div>
+          </div>
+        `).join('');
+      }
+      drawAll();
+    }
+  })();
+</script>
